@@ -1,0 +1,131 @@
+{
+  "description": "Calibration of the standard incomplete markets (SIM) model, quarterly frequency. The earnings process is that of Kaplan, Moll and Violante (2018), stored in earnings_KMV.json.",
+  "frequency": "quarterly",
+  "preferences": {
+    "eis": 1.0,
+    "utility": "CRRA u(c) = c^(1-1/eis)/(1-1/eis), log when eis = 1"
+  },
+  "production": {
+    "technology": "Y = Z N, labor only; N = 1 (inelastic, efficiency units); Z = TFP (see prices_and_income)",
+    "wage": "w = Z per efficiency unit (competitive firms)"
+  },
+  "prices_and_income": {
+    "r": 0.005,
+    "r_note": "2% annual real rate, r = 0.02/4",
+    "Z": 1.0,
+    "Z_note": "TFP, normalized so that Y = 1",
+    "tau": 0.3,
+    "tau_note": "labor-income tax rate; with G = 0.2 and B = 20, T = G + rB = 0.3",
+    "household_income": "y = (1 - tau) * Z * e, i.e. 0.7 e in steady state"
+  },
+  "income_process": {
+    "file": "earnings_KMV.json",
+    "n_e": 33,
+    "construction": "Pi_e = expm(intensity_matrix), rows renormalized to sum to one; pi_e = stationary distribution of Pi_e; e = exp(log_e_grid) rescaled so that sum(pi_e * e) = 1"
+  },
+  "asset_grid": {
+    "a_min": 0.0,
+    "a_max": 4000.0,
+    "n_a": 400,
+    "method": "double-exponential: u = linspace(0, log(1 + log(1 + a_max - a_min)), n_a); a = a_min + exp(exp(u) - 1) - 1",
+    "borrowing_constraint": "a' >= a_min = 0"
+  },
+  "calibration_targets": {
+    "A_target": 20.0,
+    "A_note": "household wealth = 500% of annual GDP = 20 x quarterly GDP",
+    "mpc_target": 0.2,
+    "mpc_note": "income-weighted average quarterly MPC = sum(D * e * mpc)"
+  },
+  "data_moments": {
+    "top1_share_SCF2019": 0.372,
+    "top10_share_SCF2019": 0.765,
+    "bottom50_share_SCF2019": 0.015,
+    "pareto_tail_exponent_US": 1.5,
+    "lorenz_curve_file": "lorenz_nw_scf_2019.raw"
+  },
+  "single_beta_exploration": {
+    "beta_list": [
+      0.9,
+      0.92,
+      0.94,
+      0.95,
+      0.96,
+      0.97,
+      0.98,
+      0.982,
+      0.98311,
+      0.98422,
+      0.98533,
+      0.98644,
+      0.98756,
+      0.98867,
+      0.98978,
+      0.99089,
+      0.992
+    ]
+  },
+  "beta_heterogeneity": {
+    "n_beta": 4,
+    "q": 0.01,
+    "q_note": "per-quarter probability of a new beta draw (on average every 25 years)",
+    "pi_beta": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "beta_types": "[beta_hi - 3*dbeta, beta_hi - 2*dbeta, beta_hi - dbeta, beta_hi]",
+    "Pi_beta": "(1 - q) * I + q * ones * pi_beta'",
+    "state_ordering": "s = (beta, e) with beta the outer index: Pi = kron(Pi_beta, Pi_e), e_vec = kron(ones(4), e)",
+    "unknowns": [
+      "beta_hi",
+      "dbeta"
+    ],
+    "initial_guess": [
+      1.0,
+      0.015
+    ]
+  },
+  "return_heterogeneity": {
+    "r_types": "r_k = r + k * dr for k = 0, 1, 2, 3 (least to most patient)",
+    "beta_hi": 0.99,
+    "beta_hi_note": "most patient type, fixed",
+    "unknowns": [
+      "dbeta",
+      "dr"
+    ],
+    "initial_guess": [
+      0.027,
+      0.0046
+    ]
+  },
+  "dynamic_calibration": {
+    "used_in": "Sections 10 and 11 (and Part 2)",
+    "objective": "single discount factor; household wealth equal to government debt of 50% of annual GDP, a middle ground between the wealth and MPC targets of Section 6",
+    "B": 2.0,
+    "B_note": "government debt = household wealth A, 50% of annual GDP",
+    "G": 0.2,
+    "G_note": "government spending, 20% of GDP",
+    "tau_ss": 0.21,
+    "tau_note": "steady-state tax rate (G + r B) / Y",
+    "beta": 0.9665889886266466,
+    "beta_note": "calibrated so that A = B; verify with brentq on [0.95, 0.98]",
+    "fiscal_rule_GE": "constant debt: T_t = G + r_t B, tau_t = T_t / Y_t",
+    "household_income": "y_t = (1 - tau_t) Z_t = Z_t - G - r_t B",
+    "market_clearing_GE": "A_t = B; unknowns r^a_0..r^a_{T-2} (r^a_{T-1} = r); r_t = r^a_{t-1}, r_0 = r",
+    "jacobian_step": 1e-05,
+    "newton_tol": 1e-09
+  },
+  "mit_shock": {
+    "variable": "TFP Z",
+    "T": 300,
+    "rho": 0.9,
+    "size": 0.01,
+    "size_note": "dZ_t = size * Z * rho^t; household income moves by (1 - tau) dZ_t e"
+  },
+  "numerical_tolerances": {
+    "policy_tol": 1e-09,
+    "distribution_tol": 1e-10,
+    "markov_tol": 1e-14
+  }
+}

@@ -1,0 +1,385 @@
+\documentclass[11pt]{article}
+\usepackage{amssymb,amsmath,amsfonts}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{bm}
+\usepackage[round]{natbib}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+\definecolor{dark_blue}{rgb}{0.05,0.2,0.6}
+\newcommand{\bi}{\begin{itemize} \itemsep-0.3em}
+\newcommand{\ei}{\end{itemize}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\abar}{\underline{a}}
+\newcommand{\coh}{\mathrm{coh}}
+\newcommand{\UCE}{\mathrm{UCE}}
+\newcommand{\MPC}{\mathrm{MPC}}
+\newcommand{\bx}[1]{\bm{#1}}
+
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0em}
+
+\title{\textbf{Homework 1: Model Notes}\\[0.3em]
+\large Part 1: the standard incomplete markets model \quad $\cdot$ \quad Part 2: a HANK model solved with MIT shocks}
+\author{Advanced Macroeconomics, Thomas Bourany}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+These notes state the models used in the two parts of Homework 1 and the equations that the code solves. Time is discrete and quarterly. Part 1 studies the household block in partial equilibrium: prices and income are taken as given. Part 2 embeds the same household block in a general-equilibrium model with a government, unions and monetary policy, and solves for perfect-foresight responses to unexpected shocks (``MIT shocks'').
+
+\tableofcontents
+
+%======================================================================
+\part{The standard incomplete markets model}
+%======================================================================
+
+\section{Environment}
+
+There is a continuum of households of mass one. Household $i$ has idiosyncratic labor productivity $e_{it}$, which follows a Markov chain, and holds assets $a_{it}$. Households cannot insure against productivity risk; they save in a single risk-free asset with return $r$ and face the borrowing constraint $a_{it} \ge \abar = 0$.
+
+Preferences are
+\begin{equation*}
+\E_0 \sum_{t\ge 0} \beta^t u(c_{it}), \qquad u(c) = \frac{c^{1-1/\sigma}}{1-1/\sigma},
+\end{equation*}
+with $\sigma$ the elasticity of intertemporal substitution ($\sigma = 1$: log utility). Output is produced with labor only, $Y = Z N$, where $Z$ is total factor productivity (TFP). Labor supply is inelastic: every household supplies one unit of time, so aggregate labor in efficiency units is $N = \E[e] = 1$. Competitive firms pay the wage $w = Z$ per efficiency unit, and labor income is taxed at rate $\tau$. The budget constraint is
+\begin{equation*}
+c_{it} + a_{it} = (1+r)\,a_{i,t-1} + (1-\tau)\,Z\, e_{it}, \qquad a_{it} \ge \abar .
+\end{equation*}
+We normalize $Z = 1$, so $Y = 1$, and set $\tau = 0.3$: after-tax labor income is 70\% of GDP.
+
+\paragraph{Who supplies the asset?} Until Section \ref{sec:mit}, $r$, $Z$ and $\tau$ are given. Households save in an asset supplied outside the household sector. There is no capital: this is a Huggett-type economy in which the asset is in positive net supply. In Section \ref{sec:mitge} and in Part 2 the asset is government debt $B$, and asset market clearing reads $A = B$. With $G = 0.2$ and $B = 20$, taxes are $T = G + rB = 0.3 = \tau Y$, which is the tax rate used in the steady-state analysis; the dynamic exercises use a lower level of debt (Section \ref{sec:caldyn}).
+
+\section{The earnings process}
+
+We use the earnings process of \citet{kmv2018}. Log earnings are the sum of a persistent and a transitory component, each subject to occasional large jumps, discretized jointly on $n_e = 33$ states with log levels $\{\log \tilde e_j\}$. The process is given in continuous time by an intensity matrix $\Lambda$: for $i\neq j$, $\Lambda_{ij}$ is the rate per quarter of a jump from state $i$ to state $j$, and $\sum_j \Lambda_{ij} = 0$. The quarterly transition matrix and the stationary distribution are
+\begin{equation*}
+\Pi_e = \exp(\Lambda), \qquad \pi_e' = \pi_e'\,\Pi_e ,
+\end{equation*}
+and earnings are normalized so that $\sum_j \pi_{e,j}\, e_j = 1$ with $e_j = \tilde e_j / \sum_k \pi_{e,k} \tilde e_k$.
+
+Moments: the standard deviation of $\log e$ is $0.92$; the quarterly and annual autocorrelations of $\log e$ are $0.85$ and $0.73$; the top state earns about $70$ times mean earnings with probability $0.03\%$; the top 1\% of earners receive $14\%$ of earnings.
+
+\section{The household problem}
+
+Let $s$ denote the exogenous state (the earnings state, and in Section \ref{sec:het} also the type). The Bellman equation is
+\begin{equation*}
+V(s,a) = \max_{c,\,a'} \; u(c) + \beta \sum_{s'} \Pi(s,s')\, V(s',a')
+\quad \text{s.t.} \quad c + a' = (1+r)a + (1-\tau)Z e(s), \quad a' \ge \abar .
+\end{equation*}
+With the envelope condition $V_a(s,a) = (1+r)\,u'(c(s,a))$, the first-order condition is the Euler equation with complementary slackness:
+\begin{equation*}
+u'(c) \;\ge\; \beta \sum_{s'} \Pi(s,s')\, V_a(s',a'), \qquad \text{with equality if } a' > \abar.
+\end{equation*}
+
+\subsection{The endogenous gridpoint method}
+
+The policies are computed on an asset grid $\{a_k\}_{k=1}^{n_a}$ (double-exponential, $n_a = 400$, $a_{n_a} = 4000$) by iterating on the marginal value $V_a$. Given $V_a'$ (next period), one step is:
+\begin{enumerate}[itemsep=-0.2em]
+\item Expected discounted marginal value on the grid of \emph{tomorrow's} assets:
+\[ W_a(s,a') = \beta \textstyle\sum_{s'} \Pi(s,s')\,V_a'(s',a'). \]
+\item Invert the Euler equation: $c^{\text{endog}}(s,a') = W_a(s,a')^{-\sigma}$. A household that chooses $(c^{\text{endog}}, a')$ had cash on hand $c^{\text{endog}}(s,a') + a'$.
+\item Interpolate: for each $s$, evaluate the mapping $c^{\text{endog}}(s,\cdot) + a' \mapsto a'$ at today's cash on hand $\coh(s,a) = (1+r)a + (1-\tau)Ze(s)$, giving $a'(s,a)$.
+\item Impose the constraint: $a'(s,a) \leftarrow \max\{a'(s,a), \abar\}$, and set $c(s,a) = \coh(s,a) - a'(s,a)$.
+\item Envelope condition: $V_a(s,a) = (1+r)\,c(s,a)^{-1/\sigma}$.
+\end{enumerate}
+Iterating to a fixed point gives the steady-state policies. No nonlinear equation is solved: the root-finding of time iteration is replaced by a closed-form inversion of $u'$ and an interpolation.
+
+\subsection{The distribution}
+
+Let $D(s,a_k)$ be the mass of households in state $s$ at gridpoint $a_k$. Since $a'(s,a_k)$ falls between gridpoints, we use the lottery method of \citet{young2010}: if $a_i \le a'(s,a_k) < a_{i+1}$, a share
+\begin{equation*}
+\omega(s,a_k) = \frac{a_{i+1} - a'(s,a_k)}{a_{i+1} - a_i}
+\end{equation*}
+of the mass is sent to $a_i$ and the share $1-\omega(s,a_k)$ to $a_{i+1}$. This defines the end-of-period distribution $D^{\text{end}}(s,a')$, and the law of motion is
+\begin{equation*}
+D_{t+1}(s',a') = \sum_s \Pi(s,s')\, D^{\text{end}}_t(s,a').
+\end{equation*}
+The stationary distribution $D$ is its fixed point. Aggregates are
+\begin{equation*}
+A = \sum_{s,k} D(s,a_k)\, a'(s,a_k), \qquad C = \sum_{s,k} D(s,a_k)\, c(s,a_k).
+\end{equation*}
+Aggregating the budget constraints and using stationarity gives the accounting identity $C = (1-\tau)Z + rA$.
+
+\section{Marginal propensities to consume}
+
+The MPC out of a one-time windfall to cash on hand is $\MPC(s,a) = \partial c(s,a)/\partial \coh$. It can be computed by finite differences on the policy, $\MPC(s,a) \approx \frac{1}{1+r}\,\partial c(s,a)/\partial a$, or exactly for the discretized model: give households an unexpected income $h\,x(s)$ today only, keep tomorrow's marginal value at its steady-state value, and perform one backward step,
+\begin{equation*}
+\MPC_x(s,a) = \frac{c^{h}(s,a) - c(s,a)}{h}, \qquad h \to 0 .
+\end{equation*}
+Two averages matter:
+\begin{align*}
+\overline{\MPC}^{\,\text{inc}} &= \sum_{s,a} D(s,a)\, e(s)\, \MPC(s,a) && \text{(windfall } x = e\text{: change in labor income)},\\
+\overline{\MPC}^{\,\text{unw}} &= \sum_{s,a} D(s,a)\, \MPC(s,a) && \text{(windfall } x = 1\text{: uniform transfer)}.
+\end{align*}
+The income-weighted MPC is the calibration target: it governs the response to a change in after-tax labor income, through TFP $Z$, hours or the tax rate $\tau$. The unweighted MPC governs the response to a uniform stimulus check.
+
+\section{Calibration}
+
+Fixed parameters: $r = 0.005$ (2\% per year), $Z = 1$, $\tau = 0.3$, $\sigma = 1$. Targets: household wealth $A = 20$ (500\% of annual GDP) and $\overline{\MPC}^{\,\text{inc}} = 0.2$.
+
+\subsection{A single discount factor}
+
+With one parameter, the model cannot hit both targets:
+\bi
+\item $\beta_A = 0.9902$ matches $A = 20$ but gives $\overline{\MPC}^{\,\text{inc}} = 0.025$;
+\item $\beta_M = 0.9549$ matches $\overline{\MPC}^{\,\text{inc}} = 0.2$ but gives wealth of 27\% of annual GDP.
+\ei
+To hold a lot of wealth, households must be patient; patient households build large buffers, few are close to the constraint, and consumption functions are almost linear with slope close to the permanent-income value $r/(1+r)$.
+
+\subsection{Discount-factor heterogeneity}\label{sec:het}
+
+There are four types, $\beta_k = \beta_{hi} - (3-k)\Delta\beta$, $k = 0,\dots,3$, with mass $1/4$ each. Each quarter, with probability $q = 0.01$, a household draws a new type from the uniform distribution:
+\begin{equation*}
+\Pi_\beta = (1-q)\,I_4 + q\,\mathbf{1}\,\pi_\beta', \qquad \pi_\beta = \left(\tfrac14,\tfrac14,\tfrac14,\tfrac14\right).
+\end{equation*}
+The exogenous state is $s = (k, e)$ with transition matrix $\Pi = \Pi_\beta \otimes \Pi_e$ ($132$ states). Calibrating $(\beta_{hi}, \Delta\beta)$ to the two targets gives $\beta_{hi} = 1.0033$ and $\Delta\beta = 0.0321$. The most patient type holds 82\% of wealth; hand-to-mouth households come mostly from the least patient type, 56\% of which is at the constraint. The steady state exists even though $\beta_{hi}(1+r) > 1$, because patience is not permanent: wealth grows during patient spells (on average $1/(0.75\,q) \approx 133$ quarters) and is run down after a switch.
+
+\subsection{Return heterogeneity}
+
+Type $k$ earns $r_k = r + k\,\Delta r$, so the budget constraint becomes $c + a' = (1+r_k)a + (1-\tau)Ze$, and the envelope condition $V_a = (1+r_k)u'(c)$. The most patient type has $\beta_{hi} = 0.99$, fixed. Calibrating $(\Delta\beta, \Delta r)$ to the two targets gives $\Delta\beta = 0.0263$ and $\Delta r = 0.0047$: annual returns of 2.0\%, 3.9\%, 5.7\% and 7.6\%. Rich households accumulate at a rate close to $\beta_k(1+r_k)$, so return heterogeneity generates random growth of wealth and a thick right tail.
+
+\section{Wealth inequality}
+
+For a stationary distribution with marginal $D(a_k) = \sum_s D(s,a_k)$ and cumulative distribution $F(a_k) = \sum_{j\le k} D(a_j)$:
+\bi
+\item the Lorenz curve is $L(p) = \frac{1}{A}\sum_{a_k \le F^{-1}(p)} a_k\, D(a_k)$ and the top-$p$ share is $1 - L(1-p)$;
+\item the thickness of the right tail is measured by the slope of $\log \Pr(a > x) = \log(1-F(x))$ against $\log x$; a Pareto tail with exponent $\zeta$ has slope $-\zeta$.
+\ei
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+ & top 10\% & top 1\% & bottom 50\% & tail slope \\
+\midrule
+SCF 2019 & 0.77 & 0.37 & 0.015 & $\approx -1.5$ \\
+single $\beta$ ($\beta_A$) & 0.63 & 0.16 & 0.030 & $-6.2$ \\
+$\beta$ heterogeneity & 0.82 & 0.30 & 0.001 & $-1.9$ \\
+$\beta$ and $r$ heterogeneity & 0.86 & 0.39 & 0.001 & $-1.5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Calibration for the dynamic exercises}\label{sec:caldyn}
+
+The dynamic exercises (Sections \ref{sec:mit} and \ref{sec:mitge}) and Part 2 use a single discount factor. Since one $\beta$ cannot match both wealth of 500\% of annual GDP and an MPC of 0.2, we choose a middle ground: household wealth equal to government debt of 50\% of annual GDP. With $B = 2$, $G = 0.2$ and $Y = Z = 1$, steady-state taxes are $T = G + rB = 0.21$, so $\tau = 0.21$ and after-tax labor income per efficiency unit is $y = (1-\tau)Z = 0.79$. The discount factor solves $A(\beta) = B$, which gives $\beta = 0.96659$ (0.873 per year). The implied quarterly MPCs are $\overline{\MPC}^{\,\text{inc}} = 0.136$ and $\overline{\MPC}^{\,\text{unw}} = 0.207$, and 1.4\% of households are at the borrowing constraint.
+
+\section{MIT shocks in partial equilibrium}\label{sec:mit}
+
+At date $0$ households learn that TFP and the interest rate, $\{Z_t, r_t\}_{t\ge0}$, will follow a deterministic path that returns to the steady state. Household income is $y_t e$, with $y_t = (1-\tau)Z_t$ the after-tax labor income per efficiency unit. The transition is computed on a horizon $T$ (here $T = 300$):
+\begin{enumerate}[itemsep=-0.2em]
+\item \emph{Backward:} set $V_{a,T} = V_a^{ss}$; for $t = T-1,\dots,0$, apply one EGM step with income $y_t e$ and return $r_t$ to obtain $V_{a,t}$ and the policies $a'_t, c_t$.
+\item \emph{Forward:} set $D_0 = D^{ss}$; for $t = 0,\dots,T-1$, compute $C_t = \sum D_t c_t$, $A_t = \sum D_t a'_t$, and $D_{t+1}$ from the lottery of $a'_t$.
+\end{enumerate}
+The \emph{intertemporal MPCs} $\mathbf{M}_{t,s} = \partial C_t / \partial y_s$ are obtained from shocks to $Z$ (hence to $y$) at a single date $s$; column $s$ of $\mathbf{M}$ is one transition. The household budget constraint implies $\sum_t (1+r)^{-t}\mathbf{M}_{t,s} = (1+r)^{-s}$. For a representative agent with $\beta(1+r) = 1$, $\mathbf{M}_{t,s} = \frac{r}{1+r}(1+r)^{-s}$ for all $t$: every column is flat. With the calibration of Section \ref{sec:caldyn}, $\mathbf{M}_{0,0} = 0.136$, and the response to a persistent TFP shock $dZ_t = 0.01\,Z\,0.9^t$ is $dC_0/dy_0 = 0.51$, against $0.048$ for the representative agent; 21\% of the present value of the income change is spent in the first year, against 2\%.
+
+\section{MIT shocks in general equilibrium}\label{sec:mitge}
+
+We close the model, with the calibration of Section \ref{sec:caldyn}. The asset is government debt, held constant at $B = 2$; government spending is constant at $G = 0.2$; and taxes balance the budget, $T_t = G + r_t B$. With $N = 1$, output is $Y_t = Z_t$ and after-tax labor income per efficiency unit is
+\begin{equation*}
+y_t = Y_t - T_t = Z_t - G - r_t B .
+\end{equation*}
+The interest rate clears the asset market, $A_t = B$ for all $t$. Aggregating the household budget constraints and using $A_t = A_{t-1} = B$ gives $C_t = y_t + r_t B = Y_t - G$: goods market clearing holds by Walras's law, and consumption moves one-for-one with output. The general-equilibrium content of the exercise is the path of the interest rate.
+
+\paragraph{Timing.} The ex-ante rate $r^a_t$ is set at $t$ and paid at $t+1$, so households receive $r_t = r^a_{t-1}$ at $t$, and $r_0 = r$ is predetermined. On a horizon $T$, the unknowns are $\bx U = (r^a_0,\dots,r^a_{T-2})$ (the rate $r^a_{T-1}$ only matters after the horizon) and the targets are $\bx H(\bx U) = (A_0 - B,\dots,A_{T-2} - B)$, where $\{A_t\}$ is obtained from one transition (Section \ref{sec:mit}) given the paths $\{y_t, r_t\}$ implied by $\bx U$.
+
+\paragraph{Newton's method.} The Jacobian $\mathbf J = \partial \bx H/\partial \bx U$ is computed once at the steady state, column by column, by finite differences ($T-1$ transitions). The iteration
+\begin{equation*}
+\bx U^{(n+1)} = \bx U^{(n)} - \mathbf J^{-1} \bx H\big(\bx U^{(n)}\big)
+\end{equation*}
+starts at the steady state; its first step is the linearized solution, and further steps converge to the nonlinear perfect-foresight path. With a 1\% TFP shock ($dZ_t = 0.01\,0.9^t$), the residual falls below $10^{-9}$ in four iterations. The ex-ante rate falls by 0.61 percentage points (annualized) on impact; consumption rises one-for-one with output, against 0.40\% of GDP on impact in partial equilibrium.
+
+\paragraph{Representative-agent benchmark.} With $C_t = Y_t - G$ and log utility, the Euler equation gives $1 + r^a_t = \frac{1}{\beta}\,\frac{C_{t+1}}{C_t}$, with $\beta = 1/(1+r)$. A positive, mean-reverting TFP shock lowers the real rate: households must be induced to consume a temporary windfall now. The representative-agent rate falls by 0.50 percentage points on impact. With heterogeneous agents the rate must fall more, and the path is more front-loaded: households close to the constraint do not substitute intertemporally, and precautionary saving dampens the response of the others to future rates. Lower rates also lower taxes ($T_t = G + r_t B$), which raises after-tax labor income and lowers interest income; this redistribution is irrelevant for a representative agent (Ricardian equivalence) but not for heterogeneous households, although it is small when debt is 50\% of GDP.
+
+%======================================================================
+\part{A HANK model solved with MIT shocks}
+%======================================================================
+
+\section{Environment}
+
+The household block is the one of Part 1 with a single discount factor. We add firms, a labor market with unions, a government and a monetary authority. All household wealth is government debt. There is no aggregate uncertainty: the economy starts in steady state and is hit at date $0$ by an unexpected shock whose path is then known (perfect foresight).
+
+\section{Households}
+
+Household $i$ supplies $n_{it}$ hours, has productivity $e_{it}$, and earns after-tax labor income $(1-\tau_t)\,w_t\, e_{it}\, n_{it}$, where $w_t$ is the real wage per efficiency unit and $\tau_t$ the labor-income tax rate. Hours are set by unions (Section \ref{sec:unions}) and are the same for everybody: $n_{it} = N_t$. Income is therefore
+\begin{equation*}
+y_t\, e_{it}, \qquad y_t \equiv (1-\tau_t)\, w_t\, N_t = Y_t - T_t ,
+\end{equation*}
+where $y_t$ is after-tax labor income per efficiency unit (the last equality uses $w_t N_t = Y_t$ and $T_t = \tau_t w_t N_t$, see below).
+Preferences are $\E_0\sum_t \beta^t \left[u(c_{it}) - v(n_{it})\right]$ with $v(n) = \varphi\,\frac{n^{1+1/\nu}}{1+1/\nu}$, where $\nu$ is the Frisch elasticity. The budget constraint is
+\begin{equation*}
+c_{it} + a_{it} = (1+r_t)\,a_{i,t-1} + y_t\, e_{it}, \qquad a_{it} \ge 0,
+\end{equation*}
+where $r_t$ is the realized (ex-post) real return between $t-1$ and $t$. Given the paths $\{y_t, r_t\}$, the transition of Section \ref{sec:mit} delivers the aggregates
+\begin{equation*}
+C_t = \mathcal{C}_t\big(\{y_s, r_s\}_{s\ge0}\big), \qquad A_t = \mathcal{A}_t\big(\{y_s, r_s\}_{s\ge0}\big), \qquad \UCE_t = \sum_{s,a} D_t(s,a)\, e(s)\, u'\big(c_t(s,a)\big).
+\end{equation*}
+
+\section{Firms}
+
+A competitive representative firm produces with labor only, $Y_t = Z_t N_t$, where $Z_t$ is TFP and labor is measured in efficiency units ($\int e_{it} n_{it}\,di = N_t$ since $\E[e] = 1$). Prices are flexible and equal marginal cost, $P_t = W_t/Z_t$, so the real wage is $w_t = Z_t$ and firms make no profits. Nominal rigidities, when present, are in wages only.
+
+\section{Unions and labor supply}\label{sec:unions}
+
+Labor is supplied through a continuum of unions $j\in[0,1]$. Each union represents all households, sells a differentiated labor service, and faces the demand
+\[ N_{jt} = \left(W_{jt}/W_t\right)^{-\epsilon_w} N_t . \]
+ Every household supplies the same hours to every union, so $n_{it} = N_t$ in a symmetric equilibrium. A union chooses its wage to maximize the average utility of its members.
+
+\paragraph{The union's marginal benefit and marginal cost.} An extra hour raises the consumption of household $i$ by its after-tax earnings per hour, $(1-\tau_t)w_t e_{it}$, worth $(1-\tau_t)w_t e_{it}\,u'(c_{it})$ in utils. All households work the extra hour, so the marginal cost is $v'(N_t)$ for everybody. Averaging over \emph{all} households, that is, over the joint distribution $D_t(s,a)$ of earnings states and wealth, the marginal benefit is
+\begin{equation*}
+(1-\tau_t)\,w_t \sum_{s,a} D_t(s,a)\, e(s)\, u'\big(c_t(s,a)\big) = (1-\tau_t)\,w_t\,\UCE_t .
+\end{equation*}
+$\UCE_t$ is the \emph{earnings-weighted} average marginal utility: households that earn more per hour get a larger share of the extra income, and poorer households (low wealth, high $u'(c)$) value it more.
+
+\paragraph{Flexible wages.} With flexible wages, each union sets a markup $\mu_w = \epsilon_w/(\epsilon_w - 1)$ of the wage over the marginal rate of substitution:
+\begin{equation*}
+v'(N_t) = \frac{1}{\mu_w}\,(1-\tau_t)\,w_t\,\UCE_t
+\qquad\Longleftrightarrow\qquad
+\mu_w\,\frac{v'(N_t)}{\UCE_t} = (1-\tau_t)\,w_t .
+\end{equation*}
+The ratio $v'(N_t)/\UCE_t$ is an aggregate marginal rate of substitution: it converts the disutility of an hour (in utils) into consumption units. This is why $\UCE_t$ appears in the denominator. With a representative agent, $\UCE_t = u'(C_t)$ and the condition reduces to the textbook $\mu_w\, v'(N_t)/u'(C_t) = (1-\tau_t)w_t$.
+
+\paragraph{Sticky wages.} With quadratic (Rotemberg) costs of adjusting nominal wages, measured in utils, the symmetric first-order condition of the unions gives the nonlinear wage Phillips curve
+\begin{equation*}
+\pi^w_t(1+\pi^w_t) = \kappa_w\left(\frac{\mu_w\, v'(N_t)}{(1-\tau_t)\,w_t\,\UCE_t} - 1\right) + \beta\, \pi^w_{t+1}(1+\pi^w_{t+1}),
+\end{equation*}
+where $\pi^w_t = W_t/W_{t-1} - 1$ is wage inflation, $\kappa_w$ is inversely related to the adjustment cost, and $w_t = Z_t$. The term in parentheses is the percentage gap between the markup-adjusted marginal rate of substitution and the after-tax real wage; it is zero under flexible wages. To first order,
+\begin{equation*}
+\hat\pi^w_t = \kappa_w\left(\tfrac{1}{\nu}\,\hat N_t - \widehat{\UCE}_t - \hat w_t + \tfrac{d\tau_t}{1-\tau}\right) + \beta\,\hat\pi^w_{t+1}.
+\end{equation*}
+Since $P_t = W_t/Z_t$, price and wage inflation are linked by $1+\pi_t = (1+\pi^w_t)\,Z_{t-1}/Z_t$; they coincide when TFP is constant. With $\kappa_w \to 0$ wages are rigid, hours are demand-determined, and the Phillips curve only determines inflation.
+
+\section{Government}
+
+The government buys $G_t$, levies the labor-income tax, and issues one-period real debt $B_t$:
+\begin{equation*}
+B_t = (1+r_t)\,B_{t-1} + G_t - T_t, \qquad T_t = \tau_t\, w_t N_t = \tau_t Y_t .
+\end{equation*}
+A fiscal policy is a choice of two of the three paths $\{G_t, T_t, B_t\}$, the third following from the budget constraint. Two rules are used:
+\bi
+\item \emph{Exogenous debt path} (deficit-financed shocks): for instance $dB_t = \rho_B\, (dB_{t-1} + dG_t)$, so that taxes adjust slowly;
+\item \emph{Tax rule}: $T_t = T + \phi_B\,(B_{t-1} - B)$, with $\phi_B > r$ for stability.
+\ei
+
+\section{Monetary policy and interest rates}
+
+Bonds are real. Let $r^a_t$ be the ex-ante real rate between $t$ and $t+1$; the realized return at $t$ is $r_t = r^a_{t-1}$, which is predetermined. The nominal rate satisfies the Fisher equation $1+i_t = (1+r^a_t)(1+\pi_{t+1})$. Monetary policy follows either
+\bi
+\item a \emph{real-rate rule}: $r^a_t = r + \varepsilon_t$; or
+\item a \emph{Taylor rule}: $i_t = r + \phi_\pi\, \pi_t + \varepsilon_t$, with $\phi_\pi > 1$.
+\ei
+With flexible wages, $r^a_t$ is determined by market clearing and monetary policy only determines inflation.
+
+\paragraph{Determinacy under a real-rate rule.} A real-rate rule is a nominal rule that responds one-for-one to expected inflation, so it violates the Taylor principle. With a representative agent, the Euler equation under a constant real rate pins down only the growth rate of consumption: any permanent shift in the level of output is also an equilibrium, and real allocations are indeterminate. With incomplete markets and $\beta(1+r) < 1$, households have a well-defined target wealth for a given income: a permanent increase in output would raise desired assets above the fixed supply $B$, which violates asset market clearing. The asset Jacobian $\partial\mathcal{A}/\partial y$ is invertible and the equilibrium is determinate. This result depends on the environment: in richer models (with capital and equity, or with countercyclical income risk), a permanent real-rate rule can be indeterminate.
+
+\section{Market clearing and equilibrium}
+
+\begin{equation*}
+\text{assets: } A_t = B_t, \qquad \text{goods: } C_t + G_t = Y_t, \qquad \text{production: } Y_t = Z_t N_t .
+\end{equation*}
+By Walras's law, one market-clearing condition is redundant; we impose asset market clearing, which is numerically more robust.
+
+\paragraph{Equilibrium.} Given the shock, an equilibrium is a set of paths $\{Y_t, N_t, w_t, \tau_t, T_t, B_t, r^a_t, \pi_t, C_t, A_t\}$ such that households optimize given $\{Z_t, r_t\}$, unions set wages, firms set $P_t = W_t$, the government and the central bank follow their rules, and markets clear. In practice we choose a small set of \emph{unknown} paths $\bx U$; all other variables follow from them; and we solve the \emph{target} equations $\bx H(\bx U) = \bx 0$:
+
+\begin{center}
+\begin{tabular}{p{4.6cm}p{3.2cm}p{6.6cm}}
+\toprule
+Closure & Unknowns & Targets \\
+\midrule
+Flexible wages & $\{r^a_t\}$, $\{N_t\}$ & asset market, union condition \\
+Rigid wages, real-rate rule & $\{Y_t\}$ & asset market \\
+Sticky wages, real-rate rule & $\{Y_t\}$, then $\{\pi_t\}$ & asset market; wage Phillips curve (recursive) \\
+Sticky wages, Taylor rule & $\{Y_t\}$, $\{\pi_t\}$ & asset market, wage Phillips curve \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The intertemporal Keynesian cross}
+
+With rigid wages and a real-rate rule, $r_t$ is fixed by policy and household income per efficiency unit is $y_t = Y_t - T_t$. Linearizing $C_t = \mathcal{C}_t(\{Z_s, r_s\})$ around the steady state, with $\mathbf{M} = \partial \mathcal{C}/\partial y$ and $\mathbf{M}^r = \partial \mathcal{C}/\partial r$, goods market clearing gives \citep{ars2024ikc}
+\begin{equation*}
+d\bx Y = d\bx G + \mathbf{M}\,(d\bx Y - d\bx T) + \mathbf{M}^r d\bx r .
+\end{equation*}
+The output response to fiscal policy depends on the intertemporal MPCs $\mathbf{M}$ and on the path of deficits: with a representative agent and $d\bx r = 0$, $d\bx Y = d\bx G$ whatever the financing; with high MPCs and deficit financing, multipliers exceed one.
+
+\section{Steady state and calibration}
+
+In steady state $Z = N = Y = 1$, $w = 1$, $\pi = 0$, $T = G + rB$, $\tau = T$, $y = 1 - \tau$, and $\varphi$ is set so that the union condition holds at $N = 1$:
+\begin{equation*}
+\varphi = \frac{(1-\tau)\,\UCE}{\mu_w}.
+\end{equation*}
+The discount factor is calibrated so that household wealth equals government debt, $A = B$.
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Parameter & Description & Value \\
+\midrule
+$Z$ & TFP & 1 \\
+$r$ & real interest rate (quarterly) & 0.005 \\
+$\sigma$ & elasticity of intertemporal substitution & 1 \\
+$G$ & government spending & 0.2 \\
+$B = A$ & government debt (50\% of annual GDP) & 2 \\
+$T,\ \tau$ & taxes, labor-income tax rate & 0.21 \\
+$y$ & after-tax labor income per efficiency unit ($= Y - T$) & 0.79 \\
+$\beta$ & discount factor (calibrated to $A = B$) & 0.96659 \\
+$\nu$ & Frisch elasticity & 1 \\
+$\mu_w$ & wage markup & 1.1 \\
+$\varphi$ & disutility of labor (calibrated to $N = 1$) & 0.8708 \\
+\midrule
+\multicolumn{3}{l}{\emph{Implied steady-state moments}} \\
+$C$ & consumption ($= y + rA$) & 0.80 \\
+$\UCE$ & earnings-weighted marginal utility & 1.2125 \\
+$\overline{\MPC}^{\,\text{inc}},\ \overline{\MPC}^{\,\text{unw}}$ & quarterly MPCs & 0.136, 0.207 \\
+ & share at the borrowing constraint & 1.4\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The calibration sits between the two single-$\beta$ calibrations of Part 1 (500\% of GDP and an MPC of 0.025; 27\% of GDP and an MPC of 0.2): wealth is lower and MPCs are higher than with $\beta_A$.
+
+\section{Solution method}
+
+Stack the unknown paths into $\bx U$ (dimension $n_U \times T$) and the targets into $\bx H(\bx U)$. One evaluation of $\bx H$ requires one household transition (Section \ref{sec:mit}) given the implied paths $\{y_t, r_t\}$, plus the aggregate equations, as in the general-equilibrium exercise of Part 1 (Section \ref{sec:mitge}). We solve $\bx H(\bx U) = \bx 0$ by a quasi-Newton method,
+\begin{equation*}
+\bx U^{(n+1)} = \bx U^{(n)} - \mathbf{J}^{-1}\,\bx H\big(\bx U^{(n)}\big), \qquad \mathbf{J} \approx \frac{\partial \bx H}{\partial \bx U}\Big|_{ss},
+\end{equation*}
+where $\mathbf{J}$ is computed once at the steady state. It combines the household Jacobians $\partial \mathcal{A}/\partial y$, $\partial \mathcal{A}/\partial r$, $\partial \UCE/\partial y$, \dots\ with the derivatives of the aggregate equations. A column $s$ of a household Jacobian is the response to a small shock at date $s$ only, computed by finite differences from one transition, so each household Jacobian costs $T$ transitions; it is computed once and reused in every iteration and for every shock. Because $\mathbf{J}$ is the exact Jacobian at the steady state, the first iteration delivers the linearized impulse response, and subsequent iterations deliver the nonlinear perfect-foresight path. The horizon $T$ must be long enough for the economy to be back to steady state; with $T = 300$ quarters, truncation effects are negligible for persistent shocks.
+
+\section{Shocks}
+
+\begin{center}
+\begin{tabular}{lp{10cm}}
+\toprule
+Shock & Where it enters \\
+\midrule
+Government spending & path $\{G_t\}$, financed by debt and/or taxes \\
+TFP & path $\{Z_t\}$: moves the real wage $w_t = Z_t$ and output $Y_t = Z_t N_t$ \\
+Tax cut or transfer & path $\{T_t\}$ with debt path $\{B_t\}$; uniform transfers enter household income as $y_t e + \mathrm{Tr}_t$ \\
+Monetary policy & $\varepsilon_t$ in the real-rate or Taylor rule \\
+Demand (patience) & path $\{\beta_t\}$ in the Euler equation \\
+Credit tightening & path $\{\abar_t\}$ of the borrowing limit \\
+Income risk & dispersion of $\log e$ in the earnings process \\
+Bond supply & path $\{B_t\}$ with $\{G_t\}$ unchanged \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem[Auclert et~al.(2024)]{ars2024ikc}
+Auclert, A., M. Rognlie, and L. Straub (2024). The intertemporal Keynesian cross. \emph{Journal of Political Economy} 132(12), 4068--4121.
+
+\bibitem[Kaplan et~al.(2018)]{kmv2018}
+Kaplan, G., B. Moll, and G. L. Violante (2018). Monetary policy according to HANK. \emph{American Economic Review} 108(3), 697--743.
+
+\bibitem[Young(2010)]{young2010}
+Young, E. R. (2010). Solving the incomplete markets model with aggregate uncertainty using the Krusell--Smith algorithm and non-stochastic simulations. \emph{Journal of Economic Dynamics and Control} 34(1), 36--41.
+\end{thebibliography}
+
+\end{document}
