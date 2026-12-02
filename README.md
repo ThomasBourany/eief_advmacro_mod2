@@ -16,13 +16,22 @@ To get to know you better, please fill [this survey](https://docs.google.com/for
 
 ## Course schedule - 6 weeks - November 9 - December 16
 
-**Mondays, Tuesdays, Wednesday 11:00-12:30**
+**Mondays, Tuesdays, Wednesdays 11:00-12:30**
 
 Exceptions:
 - First 3 sessions November 9, 10, 11: on zoom (exceptional!)
 - December 9: 14:45 instead of 11:00
 
 **Exam:** January 15. 
+
+| Week | Dates | Lectures |
+|---|---|---|
+| 1 | November 9–11 (on zoom) | Lecture 1: Business cycles and Business Cycle Accounting. Lecture 2: The New Keynesian model |
+| 2 | November 16–18 | Lecture 2: The New Keynesian model (cont.) |
+| 3 | November 23–25 | Lecture 2 (end). Lecture 3: Heterogeneous-agent models. Lecture 4: The dynamics of income and wealth inequality |
+| 4 | November 30 – December 2 | Lecture 5: HANK models |
+| 5 | December 7–9 | Monday: HANK and Homework 1. Tuesday: heterogeneous firms and misallocation. Wednesday (14:45): Quiz 5 and firms (cont.) |
+| 6 | December 14–16 | Heterogeneous firms: misallocation, markups, and market power |
 
 ## Course goals
 
@@ -32,7 +41,7 @@ By the end of the course, students should be able to:
 - solve these models numerically, calibrate/estimate them on real data, and use them in quantitative research
 - engage critically with frontier macroeconomic research.
 
-The course begins with business cycle models such as the RBC and New Keynesian models ; introduces methods for heterogeneous-agent models ; studies firm heterogeneity and frictions; and then focuses on HANK (Heterogeneous-Agent New Keynesian) models and their implications for monetary and fiscal policy.
+The course begins with business cycle facts and models: business cycle accounting and the New Keynesian model; introduces heterogeneous-agent models, their solution methods, and the dynamics of income and wealth inequality; combines the two in HANK (Heterogeneous-Agent New Keynesian) models to study monetary and fiscal policy; and ends with firm heterogeneity, misallocation, and market power.
 
 ## Readings and preparation
 
@@ -61,7 +70,7 @@ Survey and review articles are strongly encouraged, especially for students prep
 
 - **Participation.** Prepare the assigned readings and participate actively in class, including Wednesday assignment-review sessions.
 - **Quizzes.** Short in-class quizzes cover lectures, previous homeworks, and required readings.
-- **Problem sets and coding exercises.** Students may work alone or in pairs; pairs must identify both authors. Familiarity with a statistical package or programming language such as Matlab, Julia, or Python is expected. LLMs may be used as an aid, but students must remain responsible for the work and must not delegate the assignment to an AI tool.
+- **Problem sets and coding exercises.** Students may work alone or in pairs; pairs must identify both authors. Familiarity with a statistical package or programming language such as Matlab, Julia, or Python is expected. LLMs may be used as an aid, but students must remain responsible for the work and must not delegate the assignment to an AI tool. If you use AI tools, state which models you used, for which questions, and for which kind of tasks. You must stay in the driver's seat: understand each question at the economic, mathematical, and programming level, understand the answers supplied, and write the intuitions and answers to the high-level questions yourself.
 - **Submission.** Email an individual copy of each problem set with the subject line `Adv Macro Problem Set [#] [your name]`. Late submissions receive a penalty. For a LaTeX-generated submission, include both the PDF and `.tex` source. Paper submissions may be handed in at the instructor's desk on the third floor of the EIEF main building.
 - **Research project.** Develop an original idea that could inform a master's thesis or later research. It must set out a well-motivated question and include either an empirical strategy with the required data, a theoretical model and derivation, or a quantitative model to simulate, together with preliminary results.
 - **Referee report.** Write a report on an article from a designated list. The report should explain the paper's main contribution and provide constructive criticism and suggestions. Choosing a paper related to the research project is encouraged.
@@ -70,30 +79,83 @@ Survey and review articles are strongly encouraged, especially for students prep
 ## Course outline
 
 
-### Theme 1 - Week 1 and 2
+### Theme 1 - Weeks 1 to 3
 
-#### Business cycle models and frictions
+#### Business cycles and the New Keynesian model
 
-- Real Business Cycles: Wedges, shocks, solution methods, and business cycles accounting -- [Chari, Kehoe, McGrattan 2007](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1468-0262.2007.00768.x)
-- New Keynesian Models -- Woodford, Gali + Blanchard Kiyotaki
-- Stabilization policy, divine coincidence, and monetary and fiscal policies in NK models 
-- Around the NK models: (i) determinacy of equilibria and Taylor Principle (see Cochrane), (ii) Sticky Price vs. Sticky Information (see Mankiw-Reis), (iii) Forward Guidance Puzzle (see McKay-Nakamura-Steinsson)
+Slides: [Lectures_notes/Theme 1](Lectures_notes/Theme%201%20-%20Business%20Cycle%20%26%20NK%20model/)
+
+**Lecture 1 - Business cycles and Business Cycle Accounting**
+
+- A brief history of business cycle macro: from measurement and Keynes to the Lucas critique, Real Business Cycles, New Keynesian DSGE models, and business cycle accounting.
+- Business cycle facts: trends and cycles; volatility, comovement, and persistence of output, consumption, investment, hours, and productivity in the US and in Europe (euro area country by country, labor adjustment in the Great Recession).
+- The RBC model as a benchmark, and its fit to the data when fed with the measured Solow residual.
+- Business Cycle Accounting: a prototype growth model with efficiency, labor, investment, and government-consumption wedges; equivalence results (input-financing frictions, sticky wages, financial frictions); measuring the wedges -- [Chari, Kehoe, McGrattan 2007](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1468-0262.2007.00768.x)
+- Numerical methods: detrending, steady state, log-linearization, and solving the linear system.
+- Results: the Great Depression, the postwar US (1948–2026), the Great Recession, and COVID-19.
+
+**Lecture 2 - The New Keynesian model**
+
+- From IS–LM and AS–AD to the three-equation New Keynesian model -- Galí (2015), Woodford (2003).
+- Building the model: monopolistic competition, Calvo (and Rotemberg) pricing, the non-linear Phillips curve and price dispersion; log-linearization into the dynamic IS curve, the New Keynesian Phillips curve, and a Taylor rule.
+- Transmission of monetary policy, technology, cost-push, and demand shocks.
+- Determinacy of equilibria and the Taylor principle (interest-rate pegs, Clarida, Galí, and Gertler 2000).
+- The aggregate demand externality: Blanchard and Kiyotaki (1987).
+- Empirics of the building blocks: the Euler equation and the EIS (Hall; Hansen and Singleton; Campbell and Mankiw), price rigidity in micro data (Bils and Klenow 2004; Nakamura and Steinsson 2008), estimating the Phillips curve (Gagliardone, Gertler, Lenzu, and Tielens 2025), and non-linear Phillips curves.
+- Evidence on monetary non-neutrality: VARs, narrative shocks (Romer and Romer), high-frequency identification (Gertler and Karadi 2015; Nakamura and Steinsson 2018), and natural experiments -- see Ramey (2016).
+- Policy implications: divine coincidence, welfare loss, discretion vs. commitment, government-spending multipliers, Ricardian equivalence, and a preview of the forward guidance puzzle.
 
 
-### Theme 2 - Week 2 and 3
+### Theme 2 - Week 3
 
-#### Heterogeneous-agent models and aggregate dynamics
+#### Heterogeneous-agent models and the dynamics of inequality
 
-- Foundations of heterogeneous-agent models and transition paths.
-- First-order perturbation, sequence-space Jacobians, Dynare, MIT shocks, and certainty equivalence.
-- If time permits: second-order perturbation and global methods with aggregate risk.
-- Application: the dynamics of income and wealth inequality.
+Slides: [Lectures_notes/Theme 2](Lectures_notes/Theme%202%20-%20HA%20models%20%26%20Dynamics%20of%20Inequality/)
 
-**Homework 1:** Transition paths and the dynamics of income and wealth distributions in heterogeneous-agent models.
+**Lecture 3 - Heterogeneous-agent models: the Bewley–Aiyagari–Huggett model**
+
+- Why go beyond the representative agent: the standard incomplete-markets model (Bewley 1986; Huggett 1993; Aiyagari 1994).
+- The household problem: recursive formulation, the endogenous gridpoint method, buffer-stock saving, and MPCs; the distribution and Young's lottery method; calibration and the trade-off between aggregate wealth and MPCs.
+- Stationary equilibrium: closing the model à la Huggett or Aiyagari, the equilibrium interest rate, comparative statics, and efficiency.
+- Deterministic transitions: MIT shocks and the sequence-space view.
+- Aggregate shocks: Krusell and Smith (1998), Reiter (2009), MIT shocks as numerical derivatives (Boppart, Krusell, and Mitman 2018), and sequence-space Jacobians with the fake-news algorithm (Auclert, Bardóczy, Rognlie, and Straub 2021).
+- Why the model is infinite-dimensional: recursive equilibrium with aggregate risk, the master equation, and what linear / certainty-equivalent methods miss.
+- Appendix: the continuous-time approach (Achdou, Han, Lasry, Lions, and Moll 2022): HJB and Kolmogorov forward equations, finite differences, and transitions.
+
+**Lecture 4 - The dynamics of income and wealth inequality: facts and theories**
+
+- Key facts: income and wealth inequality in the long run, power laws, wealth concentration and heterogeneous portfolios, inequality in consumption, income, and wealth, and factor shares.
+- Measurement debates: top income shares (Piketty, Saez, and Zucman vs. Auten and Splinter), the working rich, and top wealth (Saez and Zucman 2016; Smith, Zidar, and Zwick 2023; Kuhn, Schularick, and Steins 2020).
+- Why Europe is more equal than the US: predistribution vs. redistribution (Blanchet, Chancel, and Gethin 2022). The rich save more.
+- A tale of four tails (Gaillard, Hellwig, Wangner, and Werquin 2024).
+- Theories of fat tails: why the Aiyagari model has a thin tail; random growth and power laws (Benhabib, Bisin, and Zhu 2011; Benhabib and Bisin 2018).
+- The dynamics of inequality: slow transitions, type and scale dependence (Gabaix, Lasry, Lions, and Moll 2016).
+- Quantitative model: the sources of US wealth inequality (Hubmer, Krusell, and Smith 2021) and Moll's discussion. Frontier: capital taxation with four tails, and indebted demand (Mian, Straub, and Sufi 2021).
+
+**Homework 1, Part 1:** The standard incomplete markets model: stationary equilibrium, MPCs, matching the top tail of the wealth distribution with discount-factor and return heterogeneity, and MIT shocks to TFP in partial and general equilibrium.
 
 Computational methods for heterogeneous-agent models with and without aggregate risk are covered more extensively in Sara Casella's course.
 
-### Theme 3 - Weeks 4
+### Theme 3 - Weeks 4 and 5
+
+#### HANK models and monetary and fiscal policy
+
+Slides: [Lectures_notes/Theme 3](Lectures_notes/Theme%203%20-%20HANKs%20and%20monetary%20%26%20fiscal%20policies/)
+
+**Lecture 5 - Heterogeneous-Agent New Keynesian (HANK) models**
+
+- Why HANK? What RANK predicts vs. the data; evidence that MPCs are large, heterogeneous, and spread over time (Johnson, Parker, and Souleles 2006; Parker, Souleles, Johnson, and McClelland 2013; Fagereng, Holm, and Natvik 2021).
+- A bridge: two-agent (TANK) models (Campbell and Mankiw 1989; Galí, López-Salido, and Vallés 2007; Bilbiie 2008, 2020): what they get right, and what they miss.
+- The canonical HANK model with sticky wages: \* [Auclert (2025)](https://www.aeaweb.org/articles?id=10.1257/pandp.20251114). The intertemporal Keynesian cross, intertemporal MPCs, fiscal multipliers, and deficit-financed tax cuts in RA, TA, and HA economies (Auclert, Rognlie, and Straub 2024).
+- Forward guidance and incomplete markets: the forward guidance puzzle (McKay, Nakamura, and Steinsson 2016), the "as if" representative-agent result of \* [Werning (2015)](https://www.nber.org/papers/w21448), and why HANK alone does not solve the puzzle.
+- Monetary policy and redistribution: the five channels of Auclert (2019), including unhedged interest-rate exposure.
+- Monetary policy according to HANK (Kaplan, Moll, and Violante 2018): a two-asset model, direct vs. indirect effects, and the role of the fiscal response.
+- The intertemporal Keynesian cross for monetary policy: timing, a stock market, and a neutrality result.
+- If time permits: cyclical income risk, maturity structure and nominal assets, and investment.
+
+**Homework 1, Part 2:** Shocks in a HANK model solved with MIT shocks: a TFP shock (natural rate, natural-rate and real-rate rules), government-spending shocks (tax- vs. deficit-financed), and monetary-policy (interest-rate) shocks.
+
+### Theme 4 - Weeks 5 and 6
 
 #### Firm heterogeneity and frictions: misallocation and market power
 
@@ -107,22 +169,9 @@ Computational methods for heterogeneous-agent models with and without aggregate 
 
 Models and empirics of firm dynamics are covered more extensively in Bernardo Ribeiro's course.
 
-### Theme 4 - Weeks 5 to 6
-
-#### Household heterogeneity, nominal rigidities, and HANK policy analysis
-
-- Baseline HANK model: \* [Auclert (2025)](https://www.aeaweb.org/articles?id=10.1257/pandp.20251114).
-- Aggregate demand and aggregation: \* [Werning (2015)](https://www.nber.org/papers/w21448); \* [Farhi and Werning (2016)](https://onlinelibrary.wiley.com/doi/10.3982/ECTA11883).
-- Quantitative HANK models, including work by McKay, Kaplan, Moll, Violante, and Auclert, Rognlie, and Straub.
-- Applications to credit constraints, precautionary saving, redistribution, monetary and fiscal policy, and marginal propensities to consume.
-- Optimal policy in HANK models. \* One reading from the indicated set will be selected later.
-- Modern empirical work on monetary and fiscal policy.
-
-**Homework 3:** Shock transmission in HANK models and the design of fiscal and monetary policy.
-
 ## Course materials
 
-Lecture slides, readings, homework, and other course materials will be made available in this repository during the semester.
+Lecture slides, readings, homework, and other course materials will be made available in this repository during the semester: slides in [Lectures_notes](Lectures_notes/) (one folder per theme), exercises in [Practice_sessions_Exercises](Practice_sessions_Exercises/), and one folder per homework.
 
 ## Deadlines
 
@@ -140,20 +189,20 @@ Unless otherwise noted, deadlines are in Rome time. Research-project tasks are d
 | Wednesday, November 18 | In class Quiz 2 | Material from the lectures from the week 1 and 2 |
 | **Week 3 — November 23** | | |
 | Monday, November 23, 10:00 am | [Research project — Task 3](Research_project/) | Write the ideal P→R→A for your own project and a brief (about half-page) outline of the methodology you would use to answer the question. |
-| Tuesday, November 24, 8:00 pm | [Homework 1: Transition dynamics in heterogeneous-agent models](Homework_1_Inequality/) | Submit the assignment on simulating heterogeneous-agent models and distributional dynamics. |
-| Wednesday, November 25 | In class Quiz 3 | Material from the lectures from the week 2 and 3 and homework 1. |
+| Wednesday, November 25 | In class Quiz 3 | Material from the lectures from the week 2 and 3. |
 | **Week 4 — November 30** | | |
 | Monday, November 30, 10:00 am | [Research project — Task 4](Research_project/) | Refine the P→R→A and methodological outline after further reading and advisor discussions, developing a 2–3 page proposal. |
 | Wednesday, December 2 | In class Quiz 4 | Material from the lectures from the week 3 and 4. |
 | **Week 5 — December 7** | | |
 | Monday, December 7 | [Research project — Task 5](Research_project/) | Review a colleague’s P→R→A and methodology outline, then submit constructive feedback in a 1–2 page referee-style report. |
-| Tuesday, December 8, 8:00 pm | [Homework 2: Heterogeneous firms](Homework_2_HetFirms/) | Submit the assignment on heterogeneous firms models. |
-| Wednesday, December 9 | In class Quiz 5 | Material from the lectures from the week 4 and 5, and homework 2. |
+| Tuesday, December 8, 8:00 pm | [Homework 1, Part 1: Heterogeneous-agent models](Homework_1_HA+HANK/) | Submit Part 1: the standard incomplete markets model, the tail of the wealth distribution, and MIT shocks. Try to do it before the weekend. |
+| Wednesday, December 9, 14:45 | In class Quiz 5 | Material from the lectures from the week 4 and 5, plus 4–5 general questions on Homework 1 (counted in the Homework 1 grade), including the main experiments of Part 2: TFP, government-spending, and interest-rate shocks. |
+| Thursday, December 10, 8:00 pm | [Homework 1, Part 2: HANK models](Homework_1_HA+HANK/) | Submit Part 2: transitions of a HANK model after TFP, government-spending, and monetary-policy shocks. |
 | **Week 6 — December 14** | | |
 | Monday, December 14 | [Research project — Task 6](Research_project/) | Use advisor discussions, further reading, and peer feedback to revise and expand the proposal to about 4–5 pages. |
 | Wednesday, December 16 | In class Quiz 6 | Material from the lectures from the week 5 and 6. |
 | **Week 7 — December 21** | | |
-| Monday, December 21, 8:00 pm | [Homework 3: HANK policy analysis](Homework_3_HANK/) | Submit the assignment on monetary and fiscal policy in RANK and HANK models. |
+| Monday, December 21, 8:00 pm | [Homework 2: Heterogeneous firms](Homework_2_HetFirms/) | Submit the assignment on heterogeneous firms models. |
 | **After the course — January** | | |
 | Wednesday, January 6, 2027, 8:00 pm | [Referee report](Referee_report/) | Submit a 3–4 page referee report on a paper from the designated list, with a summary/analysis of its contribution and constructive comments. |
 | TBC, January  | Final Exam | Full content of the class and the homeworks. |
