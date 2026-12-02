@@ -1,0 +1,62 @@
+{
+  "description": "Calibration for Homework 1, Part 2. One-asset household block of Part 1 with a single discount factor and the KMV earnings process (earnings_KMV.json). Production Y = Z N, with Z total factor productivity, and flexible prices (P = W / Z, real wage w = Z). Hours are rationed by unions: every household works N. Wages are set by monopolistically competitive unions (flexible wages first, sticky wages later). Proportional labor-income tax tau = T/(wN). All household wealth is government debt: A = B. Quarterly frequency, Z = N = Y = 1 in steady state. Produced by calibrate_part2.py.",
+  "frequency": "quarterly",
+  "household": {
+    "beta": 0.966588988825114,
+    "beta_note": "single discount factor, calibrated so that A = B in steady state (about 0.873 per year)",
+    "eis": 1.0,
+    "earnings_process": "earnings_KMV.json (same construction as in Part 1)",
+    "income": "y = (1 - tau) w N e, with w = Z; (1 - tau) w N = Y - T",
+    "asset_grid": {
+      "a_min": 0.0,
+      "a_max": 4000.0,
+      "n_a": 400,
+      "method": "double-exponential, as in Part 1"
+    }
+  },
+  "labor": {
+    "frisch": 1.0,
+    "frisch_note": "Frisch elasticity of labor supply",
+    "mu_w": 1.1,
+    "mu_w_note": "wage markup of unions",
+    "vphi": 0.8707729431324336,
+    "vphi_note": "disutility of labor v(N) = vphi N^(1 + 1/frisch) / (1 + 1/frisch), calibrated so that N = 1",
+    "union_condition_flexible_wages": "vphi N^(1/frisch) = (1/mu_w) (1 - tau) w UCE, with UCE = sum D e c^(-1/eis)",
+    "UCE_ss": 1.2124686549945278
+  },
+  "production": {
+    "Z": 1.0,
+    "Z_note": "TFP",
+    "Y": 1.0,
+    "N": 1.0,
+    "w": 1.0,
+    "technology": "Y = Z N, flexible prices with P = W / Z, so w = Z"
+  },
+  "government": {
+    "G": 0.2,
+    "G_note": "government spending, 20% of GDP",
+    "B": 2.0,
+    "B_note": "government debt = household wealth A, 50% of annual GDP",
+    "T": 0.21,
+    "T_note": "steady-state taxes T = G + r B",
+    "tau": 0.21,
+    "tau_note": "labor-income tax rate T / (w N)"
+  },
+  "prices": {
+    "r": 0.005,
+    "r_note": "real interest rate, 2% per year"
+  },
+  "after_tax_labor_income": 0.79,
+  "after_tax_labor_income_note": "(1 - tau) w N = Y - T, per efficiency unit",
+  "steady_state_check": {
+    "A": 2.0,
+    "C": 0.8000000003,
+    "goods_market": 3e-10,
+    "asset_market": -0.0,
+    "UCE": 1.212468655,
+    "union_condition": 0.0,
+    "mpc_income_weighted": 0.135722889,
+    "mpc_unweighted": 0.2068356358,
+    "share_at_borrowing_constraint": 0.0143249165
+  }
+}

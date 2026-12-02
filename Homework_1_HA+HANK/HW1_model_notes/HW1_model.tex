@@ -97,7 +97,7 @@ Let $D(s,a_k)$ be the mass of households in state $s$ at gridpoint $a_k$. Since 
 \begin{equation*}
 \omega(s,a_k) = \frac{a_{i+1} - a'(s,a_k)}{a_{i+1} - a_i}
 \end{equation*}
-of the mass is sent to $a_i$ and the share $1-\omega(s,a_k)$ to $a_{i+1}$. This defines the end-of-period distribution $D^{\text{end}}(s,a')$, and the law of motion is
+of the mass is sent to $a_i$ and the share $1-\omega(s,a_k)$ to $a_{i+1}$. (The Part 1 notebook calls this weight $\pi(e,a)$, \texttt{a\_pi} in the code.) This defines the end-of-period distribution $D^{\text{end}}(s,a')$, and the law of motion is
 \begin{equation*}
 D_{t+1}(s',a') = \sum_s \Pi(s,s')\, D^{\text{end}}_t(s,a').
 \end{equation*}
@@ -253,7 +253,7 @@ where $\pi^w_t = W_t/W_{t-1} - 1$ is wage inflation, $\kappa_w$ is inversely rel
 \begin{equation*}
 \hat\pi^w_t = \kappa_w\left(\tfrac{1}{\nu}\,\hat N_t - \widehat{\UCE}_t - \hat w_t + \tfrac{d\tau_t}{1-\tau}\right) + \beta\,\hat\pi^w_{t+1}.
 \end{equation*}
-Since $P_t = W_t/Z_t$, price and wage inflation are linked by $1+\pi_t = (1+\pi^w_t)\,Z_{t-1}/Z_t$; they coincide when TFP is constant. With $\kappa_w \to 0$ wages are rigid, hours are demand-determined, and the Phillips curve only determines inflation.
+Since $P_t = W_t/Z_t$, price and wage inflation are linked by $1+\pi_t = (1+\pi^w_t)\,Z_{t-1}/Z_t$; they coincide when TFP is constant. As long as wages are sticky, hours are demand-determined; under a real-rate rule, the Phillips curve then only determines inflation. As $\kappa_w \to 0$, wages become rigid and wage inflation goes to zero.
 
 \section{Government}
 
@@ -261,20 +261,21 @@ The government buys $G_t$, levies the labor-income tax, and issues one-period re
 \begin{equation*}
 B_t = (1+r_t)\,B_{t-1} + G_t - T_t, \qquad T_t = \tau_t\, w_t N_t = \tau_t Y_t .
 \end{equation*}
-A fiscal policy is a choice of two of the three paths $\{G_t, T_t, B_t\}$, the third following from the budget constraint. Two rules are used:
+A fiscal policy is a choice of two of the three paths $\{G_t, T_t, B_t\}$, the third following from the budget constraint. Three rules are used:
 \bi
+\item \emph{Constant debt} (balanced budget): $B_t = B$, so that $T_t = G_t + r_t B$;
 \item \emph{Exogenous debt path} (deficit-financed shocks): for instance $dB_t = \rho_B\, (dB_{t-1} + dG_t)$, so that taxes adjust slowly;
 \item \emph{Tax rule}: $T_t = T + \phi_B\,(B_{t-1} - B)$, with $\phi_B > r$ for stability.
 \ei
 
-\section{Monetary policy and interest rates}
+\section{Monetary policy and interest rates}\label{sec:monetary}
 
 Bonds are real. Let $r^a_t$ be the ex-ante real rate between $t$ and $t+1$; the realized return at $t$ is $r_t = r^a_{t-1}$, which is predetermined. The nominal rate satisfies the Fisher equation $1+i_t = (1+r^a_t)(1+\pi_{t+1})$. Monetary policy follows either
 \bi
-\item a \emph{real-rate rule}: $r^a_t = r + \varepsilon_t$; or
-\item a \emph{Taylor rule}: $i_t = r + \phi_\pi\, \pi_t + \varepsilon_t$, with $\phi_\pi > 1$.
+\item a \emph{real-rate rule}: $r^a_t = r + \varepsilon_t$, or its special case the \emph{natural-rate rule}, $r^a_t = r^*_t$, where $r^*_t$ is the natural rate of Section \ref{sec:natural}; or
+\item a \emph{Taylor rule}: $i_t = r + \phi_\pi\, \pi_t + \varepsilon_t$, with $\phi_\pi > 1$ (not used in Homework 1).
 \ei
-With flexible wages, $r^a_t$ is determined by market clearing and monetary policy only determines inflation.
+With flexible wages, the central bank cannot choose the real rate: $r^a_t$ is determined by market clearing, and equals the natural rate. A nominal rule such as the Taylor rule would then only determine inflation. Without one, as in Homework 1, nominal variables are not determined when wages are flexible.
 
 \paragraph{Determinacy under a real-rate rule.} A real-rate rule is a nominal rule that responds one-for-one to expected inflation, so it violates the Taylor principle. With a representative agent, the Euler equation under a constant real rate pins down only the growth rate of consumption: any permanent shift in the level of output is also an equilibrium, and real allocations are indeterminate. With incomplete markets and $\beta(1+r) < 1$, households have a well-defined target wealth for a given income: a permanent increase in output would raise desired assets above the fixed supply $B$, which violates asset market clearing. The asset Jacobian $\partial\mathcal{A}/\partial y$ is invertible and the equilibrium is determinate. This result depends on the environment: in richer models (with capital and equity, or with countercyclical income risk), a permanent real-rate rule can be indeterminate.
 
@@ -285,28 +286,48 @@ With flexible wages, $r^a_t$ is determined by market clearing and monetary polic
 \end{equation*}
 By Walras's law, one market-clearing condition is redundant; we impose asset market clearing, which is numerically more robust.
 
-\paragraph{Equilibrium.} Given the shock, an equilibrium is a set of paths $\{Y_t, N_t, w_t, \tau_t, T_t, B_t, r^a_t, \pi_t, C_t, A_t\}$ such that households optimize given $\{Z_t, r_t\}$, unions set wages, firms set $P_t = W_t$, the government and the central bank follow their rules, and markets clear. In practice we choose a small set of \emph{unknown} paths $\bx U$; all other variables follow from them; and we solve the \emph{target} equations $\bx H(\bx U) = \bx 0$:
+\paragraph{Equilibrium.} Given the shock, an equilibrium is a set of paths $\{Y_t, N_t, w_t, \tau_t, T_t, B_t, r^a_t, \pi_t, C_t, A_t\}$ such that households optimize given $\{y_t, r_t\}$, unions set wages, firms set $P_t = W_t/Z_t$, the government and the central bank follow their rules, and markets clear. In practice we choose a small set of \emph{unknown} paths $\bx U$; all other variables follow from them; and we solve the \emph{target} equations $\bx H(\bx U) = \bx 0$:
 
 \begin{center}
-\begin{tabular}{p{4.6cm}p{3.2cm}p{6.6cm}}
+\begin{tabular}{p{5.6cm}p{3.0cm}p{6.0cm}}
 \toprule
 Closure & Unknowns & Targets \\
 \midrule
-Flexible wages & $\{r^a_t\}$, $\{N_t\}$ & asset market, union condition \\
-Rigid wages, real-rate rule & $\{Y_t\}$ & asset market \\
-Sticky wages, real-rate rule & $\{Y_t\}$, then $\{\pi_t\}$ & asset market; wage Phillips curve (recursive) \\
-Sticky wages, Taylor rule & $\{Y_t\}$, $\{\pi_t\}$ & asset market, wage Phillips curve \\
+Flexible wages (natural allocation) & $\{r^a_t\}$, $\{N_t\}$ & asset market, union condition \\
+Sticky wages, real-rate rule ($r^a_t = r + \varepsilon_t$ or $r^a_t = r^*_t$) & $\{Y_t\}$, then $\{\pi^w_t\}$ & asset market; then the wage Phillips curve, solved backward \\
+Sticky wages, Taylor rule$^{*}$ & $\{Y_t\}$, $\{\pi_t\}$ & asset market, wage Phillips curve \\
 \bottomrule
 \end{tabular}
+
+{\footnotesize $^{*}$Not used in Homework 1, where monetary policy follows real-rate rules.}
 \end{center}
+
+Under a real-rate rule, inflation does not feed back into real variables (bonds are real and the real rate is set by policy), so the model is block-recursive, and the real allocation does not depend on $\kappa_w$: rigid wages ($\kappa_w \to 0$) give the same allocation, with zero wage inflation.
+
+\section{The natural allocation and the natural rate}\label{sec:natural}
+
+The \emph{natural allocation} $\{Y^n_t, N^n_t, C^n_t\}$ is the equilibrium of the flexible-wage economy: the union condition holds at every date, and the ex-ante real rate clears the asset market. This rate is the \emph{natural rate} $r^*_t$. Given the fiscal rule, the natural allocation and the natural rate depend only on the real shocks (in Homework 1, the path of TFP $\{Z_t\}$), not on monetary policy; because Ricardian equivalence fails, they do depend on the fiscal rule. With constant debt, the unknowns are $\{r^a_t\}$ and $\{N_t\}$, and, using $(1-\tau_t)w_tN_t = y_t$, the union condition reads
+\begin{equation*}
+\mathrm{gap}_t \equiv \frac{\mu_w\,\varphi\,N_t^{1+1/\nu}}{y_t\,\UCE_t} - 1 = 0, \qquad y_t = Z_tN_t - G - r_tB, \qquad r_t = r^a_{t-1}.
+\end{equation*}
+The \emph{output gap} is $Y_t - Y^n_t$. After a temporary rise in TFP, natural output rises almost one-for-one, natural hours barely move (with log utility, the income and substitution effects of a higher wage nearly cancel), and the natural rate falls, so that households consume the temporary extra output.
+
+\paragraph{The natural-rate rule and divine coincidence.} With sticky wages, a central bank that sets $r^a_t = r^*_t$ reproduces the natural allocation. Given the path of the real rate and the fiscal rule, asset market clearing determines a unique path of income, hence of output (the determinacy result of Section \ref{sec:monetary}), and the natural allocation clears the asset market at that rate. The gap term is then zero at every date, and the wage Phillips curve gives $\pi^w_t = 0$: closing the output gap and stabilizing wage inflation coincide, because the only nominal rigidity is in wages and there are no markup shocks. Price inflation is not zero after a TFP shock, since $P_t = W_t/Z_t$. A real-rate rule that keeps $r^a_t$ above $r^*_t$ is too tight: the output gap is negative, and wages and prices fall. In the representative-agent version of the model, with an efficient steady state, the natural-rate rule is optimal. With incomplete markets and a wage markup, the natural allocation need not be efficient, and optimal policy may depart from it.
 
 \section{The intertemporal Keynesian cross}
 
-With rigid wages and a real-rate rule, $r_t$ is fixed by policy and household income per efficiency unit is $y_t = Y_t - T_t$. Linearizing $C_t = \mathcal{C}_t(\{Z_s, r_s\})$ around the steady state, with $\mathbf{M} = \partial \mathcal{C}/\partial y$ and $\mathbf{M}^r = \partial \mathcal{C}/\partial r$, goods market clearing gives \citep{ars2024ikc}
+With sticky wages and a real-rate rule, $r_t$ is set by policy and household income per efficiency unit is $y_t = Y_t - T_t$; since the real allocation does not depend on $\kappa_w$, the same equations hold with rigid wages. Linearizing $C_t = \mathcal{C}_t(\{y_s, r_s\})$ around the steady state, with $\mathbf{M} = \partial \mathcal{C}/\partial y$ and $\mathbf{M}^r = \partial \mathcal{C}/\partial r$, goods market clearing gives \citep{ars2024ikc}
 \begin{equation*}
 d\bx Y = d\bx G + \mathbf{M}\,(d\bx Y - d\bx T) + \mathbf{M}^r d\bx r .
 \end{equation*}
-The output response to fiscal policy depends on the intertemporal MPCs $\mathbf{M}$ and on the path of deficits: with a representative agent and $d\bx r = 0$, $d\bx Y = d\bx G$ whatever the financing; with high MPCs and deficit financing, multipliers exceed one.
+The output response to fiscal policy depends on the intertemporal MPCs $\mathbf{M}$ and on the path of deficits. Two benchmarks:
+\bi
+\item a \emph{representative agent} (RA) with $\beta(1+r) = 1$: $\mathbf M^{RA}_{t,s} = \frac{r}{1+r}(1+r)^{-s}$ for all $t$;
+\item a \emph{two-agent model} (TA): a share $\mu$ of hand-to-mouth households and a share $1-\mu$ of RA households, $\mathbf M^{TA} = (1-\mu)\,\mathbf M^{RA} + \mu\,\mathbf I$. We set $\mu$ so that the TA impact MPC equals that of HANK, $\mu + (1-\mu)\frac{r}{1+r} = \mathbf M_{0,0} = 0.136$, i.e.\ $\mu = 0.131$.
+\ei
+With $d\bx r = 0$, the RA gives $d\bx Y = d\bx G$ whatever the financing (Ricardian equivalence), and the TA gives $d\bx Y = d\bx G + \frac{\mu}{1-\mu}(d\bx G - d\bx T)$: deficits raise the impact multiplier, but the cumulative multiplier is one. In HANK, with high MPCs that decay gradually over time, deficit financing raises both.
+
+\paragraph{Infinite and truncated horizons.} On an infinite horizon, households eventually spend the present value of any change in income: $\bx q'\mathbf M = \bx q'$, with $q_t = (1+r)^{-t}$. Hence $\bx q'(\mathbf I - \mathbf M) = \bx 0$: $\mathbf I - \mathbf M$ is singular, and the IKC with $d\bx r = 0$ has a solution only if $\bx q'(d\bx G - d\bx T) = 0$, the government's intertemporal budget constraint. In HANK the solution is then unique, because $\partial\mathcal A/\partial y = \mathbf K(\mathbf I - \mathbf M)$, with $\mathbf K_{t,s} = (1+r)^{t-s}$ for $s \le t$, is invertible (the determinacy result of Section \ref{sec:monetary}). In the RA and TA models, a permanent shift in output, $dY_t = c$ for all $t$, also solves the IKC; the benchmark responses above are selected by the terminal condition $dY_t \to 0$. In the code, all matrices are $T\times T$ and every variable is back to steady state at $T$. Part of the income received close to $T$ would be consumed after $T$, which these matrices do not record, so the truncated $\mathbf I - \mathbf M$ is invertible in all three models. In HANK it is badly conditioned (condition number about 145), which is why the solver works with the asset market, $\partial\mathcal A/\partial y$ (condition number about 9).
 
 \section{Steady state and calibration}
 
@@ -332,6 +353,7 @@ $\beta$ & discount factor (calibrated to $A = B$) & 0.96659 \\
 $\nu$ & Frisch elasticity & 1 \\
 $\mu_w$ & wage markup & 1.1 \\
 $\varphi$ & disutility of labor (calibrated to $N = 1$) & 0.8708 \\
+$\kappa_w$ & slope of the wage Phillips curve (robustness: 0.01, 0.2) & 0.05 \\
 \midrule
 \multicolumn{3}{l}{\emph{Implied steady-state moments}} \\
 $C$ & consumption ($= y + rA$) & 0.80 \\
@@ -354,22 +376,21 @@ where $\mathbf{J}$ is computed once at the steady state. It combines the househo
 
 \section{Shocks}
 
+Homework 1 studies three shocks:
+
 \begin{center}
 \begin{tabular}{lp{10cm}}
 \toprule
 Shock & Where it enters \\
 \midrule
-Government spending & path $\{G_t\}$, financed by debt and/or taxes \\
-TFP & path $\{Z_t\}$: moves the real wage $w_t = Z_t$ and output $Y_t = Z_t N_t$ \\
-Tax cut or transfer & path $\{T_t\}$ with debt path $\{B_t\}$; uniform transfers enter household income as $y_t e + \mathrm{Tr}_t$ \\
-Monetary policy & $\varepsilon_t$ in the real-rate or Taylor rule \\
-Demand (patience) & path $\{\beta_t\}$ in the Euler equation \\
-Credit tightening & path $\{\abar_t\}$ of the borrowing limit \\
-Income risk & dispersion of $\log e$ in the earnings process \\
-Bond supply & path $\{B_t\}$ with $\{G_t\}$ unchanged \\
+TFP & path $\{Z_t\}$: moves the real wage $w_t = Z_t$ and output $Y_t = Z_t N_t$; flexible wages, natural-rate rule and real-rate rule (Part 2, Section 1) \\
+Government spending & path $\{G_t\}$, financed by taxes (constant debt) or by debt (Part 2, Section 2) \\
+Monetary policy & path $\{\varepsilon_t\}$ in the real-rate rule, including a cut announced for a later date (forward guidance), with constant debt or a tax rule (Part 2, Section 3) \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+The same code can be used for other shocks, which are not part of Homework 1: a path of discount factors $\{\beta_t\}$ (demand), of the borrowing limit $\{\abar_t\}$ (credit), of the dispersion of $\log e$ (income risk), of uniform transfers $\{\mathrm{Tr}_t\}$, which enter household income as $y_t e + \mathrm{Tr}_t$, or of debt $\{B_t\}$ with $\{G_t\}$ unchanged (bond supply).
 
 \begin{thebibliography}{9}
 \bibitem[Auclert et~al.(2024)]{ars2024ikc}
