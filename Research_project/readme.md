@@ -104,16 +104,38 @@ The model need not be a formal structural model of optimizing behavior, but if i
 
 ## Week 5:
 
-**Tasks** _Due before the Monday's lecture December 7, 2026_ 
-- Following the allocation rule given below (TBD), review your colleague R.A.P. and methodology outline of their project.
+**Tasks** _Due before the Monday's lecture December 14, 2026_ 
+- Following the allocation rule given below, review your colleague R.A.P. and methodology outline of their project.
 - Write any feedback you might find useful following the above questions. 
 - The review report should look like a referee report, up to 1-2 pages.
 - Be constructive and nice to your colleagues, write the kind of comments that you would like to read for your own project.
 
+### Allocation rule
+
+Projects are grouped by subfield and method; within each group, each student reviews the next colleague in the list, so everyone writes and receives exactly one report. Students who have not yet posted their research proposal must do so before Saturday, December 5.
+
+| Cluster | Reviewer | Reviews the project of |
+|---|---|---|
+| A. Monetary and macro theory (pricing, payments, HANK, information) | Zhang | Dudakov |
+| | Dudakov | Bondatti |
+| | Bondatti | Zhao |
+| | Zhao | Zhang |
+| B. Banking, firms and shocks (empirical) | Robino | Ladalardo |
+| | Ladalardo | Leonardi |
+| | Leonardi | D'Agostino |
+| | D'Agostino | Robino |
+| C. Household, labor and life cycle (insurance, wages, family) | Silbernagl | Ma |
+| | Ma | Attolini |
+| | Attolini | Liu |
+| | Liu | Silbernagl |
+| D. Political economy and history (applied micro) | Guerrizio | Ruiz |
+| | Ruiz | Poggi |
+| | Poggi | Guerrizio |
+
 
 ## Week 6:
 
-**Tasks** _Due before the Monday's lecture December 14, 2026_ 
+**Tasks** _Due Monday December 21, 2026_ 
 - After conversation with advisors, reading more of the literature, review the report given by your colleagues and integrate the comments, try to expand more the proposal to around 4-5 pages.
 
 

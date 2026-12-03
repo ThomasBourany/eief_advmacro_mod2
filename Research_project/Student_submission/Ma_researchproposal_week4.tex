@@ -1,0 +1,110 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{times.ttf}[Path=fonts/,BoldFont=timesbd.ttf,
+     ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]}
+\usepackage{setspace}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,45,165}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,
+  urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Universal Basic Income and Investment in Adult Education: A Life-Cycle Model},
+  pdfauthor={Yuanhao Ma},pdfsubject={Master Research Proposal}}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\parindent}{0.30in}
+\setlength{\parskip}{0pt}
+\setlength{\bibhang}{0.27in}
+\setlength{\bibsep}{0pt}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\newcommand{\enrollvar}{\mathrm{Enrolled}^{(r)}}
+\begin{document}
+\doublespacing
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{0.17\textheight}
+  {\large Master Research Proposal\par}
+  \vspace{0.48in}
+  {\fontsize{23}{28}\selectfont\bfseries
+    Universal Basic Income and\\
+    Investment in Adult Education:\par}
+  \vspace{0.12in}
+  {\fontsize{19}{25}\selectfont A Life-Cycle Model\par}
+  \vspace{0.75in}
+  {\large Yuanhao Ma\par}
+  {\normalsize EIEF\par}
+  \vfill
+\end{titlepage}
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+
+\section*{Research Question}
+
+Universal basic income (UBI) is a social insurance that proposes to provide every citizen or permanent resident with a regular, unconditional cash payment. No means test, no work requirement, and no direct clawback as labour earnings rise. Recent quantitative studies have examined its long-run macroeconomic and welfare effects, with \citet{Daruich2024} finding substantial welfare losses for current adults and even larger losses for future generations when UBI is financed through labor income taxes. However, existing models often overlook adults’ endogenous investment in further education as a potentially important channel shaping UBI’s long-run welfare effects. Therefore, building on their framework, this paper will examine whether UBI and the taxes used to finance it change working-age adults’ decisions to pursue further education. It will then assess how the resulting changes in human capital and future earnings shape the policy’s long-run welfare effects.
+
+\section*{Empirical Motivation}
+
+The previous historical pattern indicates that almost 90\% of individuals made one-time decisions whether or not to attend post-secondary education when they finished high school, allowing most enrolled students to graduate in their early twenties \citep{McCormick1996}. Yet \citet{Barany2026} show that among Americans born between 1935 and 1970 who held a college degree by age 50, nearly one in four graduated at age 30 or later.
+
+Motivated by evidence of later graduation, I use public-use survey data from OpenResearch’s Unconditional Cash Study to examine whether unconditional cash transfers affect adults’ educational enrollment. The study enrolled 3,000 adults aged 21–40 across 19 counties in Illinois and Texas, with eligibility requiring household income at or below 300\% of the federal poverty level. Participants were randomly assigned to receive either \$1,000 per month (1,000 participants) or \$50 per month (2,000 participants) for three years, from November 2020 through October 2023.
+
+Using baseline characteristics and educational outcomes measured at endline, I estimate the following baseline-adjusted specification separately for the full sample and each baseline age group:
+
+\[
+  \enrollvar_{i,t}
+  = \alpha_{gt} + \tau_{gt}T_i
+    + \bigl(X_{i,\mathrm{BL}}-\overline{X}_{g,\mathrm{BL}}\bigr)^{\prime}\beta_{gt}
+    + \varepsilon_{i,gt}.
+\]
+
+Here, \(\enrollvar_{i,\mathrm{EL}}\) is an indicator for the educational outcome of interest measured at endline, and \(T_i\) equals one for participants assigned to receive \$1,000 per month and zero for those assigned to receive \$50. The vector \(X_{i,\mathrm{BL}}\) contains baseline covariates, centered at their means in the corresponding baseline sample, combining treatment and control participants. The index \(g\) denotes the full sample or one of four baseline age groups: 21–25, 26–30, 31–35, and 36–40. The coefficient \(\tau_g\) captures the intention-to-treat effect of assignment to the higher monthly transfer within each sample.\footnote{In the equation, \(r\) indexes the enrollment measure and \(t\) the survey wave; \(\tau_g\) abbreviates \(\tau_{gt}\) for that wave. The four program types are high-school completion, independent study, or other; vocational or technical school; two-year college; and four-year college or graduate school. The standalone first category uses midline; the other eight measures, including combinations and any enrollment, use endline.}
+
+Consistent with \citet{Vivalt2026}, I found no statistically significant effect on overall enrollment. However, when estimated separately by age group and program type, enrollment gains were found. The transfer significantly increased university enrollment among adults aged 21–25 (4.8 percentage points) and technical school enrollment among those aged 26–30 (2.2 points). Even for older age groups, large positive estimates were found for two-year college enrollment at ages 31–35 and for enrollment in high school completion programs at ages 36–40.
+
+Empirical findings imply that any models that omit adults’ decisions about further education can have biased estimates of the long-run macroeconomic and welfare effects of UBI. For instance, \citet{Daruich2024} found that a UBI payment financed by labor income taxes generates substantial welfare losses for future generations, in part because lower after-tax income leads parents to invest less in their children’s skills. In their model, however, the skills shaped entirely by parental investment are fixed once children become independent, with no later opportunity to invest in their own skills through education or training. Therefore, their model could bias the true welfare losses from introducing UBI.
+
+In the current UBI literature, \citet{Conesa2023} and \citet{Luduvice2024} only model adult skill accumulation through learning by doing. Motivated by the empirical evidence, I would propose a separate choice: following \citet{BenPorath1967}, working-age adults would decide how to divide their time between paid work and training. Why does the adult option to return to school later differ from parents’ investment in their children if the higher labor income taxes financing UBI would reduce the payoff to education anyway? The key lies in how the marginal costs of the two types of educational investment respond differently to taxation. A dollar parents spend on a child’s education is a dollar of consumption forgone, invariant to the tax rate. For working adults, however, the cost of an hour spent training instead of working is the opportunity cost of not working. Higher taxes therefore make training time less costly today, even as they reduce future payoff.
+
+\section*{Methodology}
+
+I would build an \hyperlink{cite.Aiyagari1994}{Aiyagari}-style\nocite{Aiyagari1994} life-cycle model with overlapping generations, incomplete markets, and wage uncertainty. Working-age adults would choose how much time to devote to paid work and how much to invest in their skills through education. I would then simulate a permanent annual UBI of \$10,000 under alternative financing schemes: higher labor income taxes, consumption taxes, savings from replacing existing transfer programs, or a combination of these. For each scheme, I would compare lifetime earnings and welfare when adults can adjust their study time with those outcomes when adults follow the schooling paths they would have chosen without UBI. This comparison would show how much adult education changes who gains and who loses from UBI, both among those alive at the reform and among generations born afterward.
+
+\clearpage
+% Alphabetized author–year references. Only cited works are listed.
+\begin{thebibliography}{}
+\bibitem[Aiyagari(1994)]{Aiyagari1994}
+Aiyagari, S.~R. (1994). “Uninsured Idiosyncratic Risk and Aggregate Saving”. In: \textit{The Quarterly Journal of Economics} 109.3, pp.~659–684. DOI: \doi{10.2307/2118417}.
+
+\bibitem[Bárány et~al.(2026)]{Barany2026}
+Bárány, Z.~L., M.~Buchinsky, and P.~Corblet (2026). \textit{Late to College: How Late Bloomers Have Shaped the US Wage Structure}. Working paper, September~22. \href{https://paulinecorblet.github.io/pdf/BaranyBuchinskyCorblet_latebloomers.pdf}{Manuscript}.
+
+\bibitem[Ben-Porath(1967)]{BenPorath1967}
+Ben-Porath, Y. (1967). “The Production of Human Capital and the Life Cycle of Earnings”. In: \textit{Journal of Political Economy} 75.4, Part~1, pp.~352–365. DOI: \doi{10.1086/259291}.
+
+\bibitem[Conesa, Li, and Li(2023)]{Conesa2023}
+Conesa, J.~C., B.~Li, and Q.~Li (2023). “A Quantitative Evaluation of Universal Basic Income”. In: \textit{Journal of Public Economics} 223, article~104881. DOI: \doi{10.1016/j.jpubeco.2023.104881}.
+
+\bibitem[Daruich and Fernández(2024)]{Daruich2024}
+Daruich, D., and R.~Fernández (2024). “Universal Basic Income: A Dynamic Assessment”. In: \textit{American Economic Review} 114.1, pp.~38–88. DOI: \doi{10.1257/aer.20221099}.
+
+\bibitem[Luduvice(2024)]{Luduvice2024}
+Luduvice, A.~V.~D. (2024). “The Macroeconomic Effects of Universal Basic Income Programs”. In: \textit{Journal of Monetary Economics} 148, article~103615. DOI: \doi{10.1016/j.jmoneco.2024.103615}.
+
+\bibitem[McCormick and Horn(1996)]{McCormick1996}
+McCormick, A.~C., and L.~J.~Horn (1996). \textit{A Descriptive Summary of 1992–93 Bachelor’s Degree Recipients 1 Year Later: With an Essay on Time to Degree}. NCES 96-158. National Center for Education Statistics. \href{https://nces.ed.gov/pubs/96158.pdf}{Report}.
+
+\bibitem[Vivalt et~al.(2026)]{Vivalt2026}
+Vivalt, E., E.~Rhodes, A.~Bartik, D.~Broockman, P.~Krause, and S.~Miller (2026). “The Employment Effects of a Guaranteed Income: Experimental Evidence from Two U.S. States”. In: \textit{The Quarterly Journal of Economics} 141.4, pp.~2675–2734. DOI: \doi{10.1093/qje/qjag042}.
+\end{thebibliography}
+\end{document}

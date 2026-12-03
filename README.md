@@ -194,15 +194,15 @@ Unless otherwise noted, deadlines are in Rome time. Research-project tasks are d
 | Monday, November 30, 10:00 am | [Research project — Task 4](Research_project/) | Refine the P→R→A and methodological outline after further reading and advisor discussions, developing a 2–3 page proposal. |
 | Wednesday, December 2 | In class Quiz 4 | Material from the lectures from the week 3 and 4. |
 | **Week 5 — December 7** | | |
-| Monday, December 7 | [Research project — Task 5](Research_project/) | Review a colleague’s P→R→A and methodology outline, then submit constructive feedback in a 1–2 page referee-style report. |
 | Tuesday, December 8, 8:00 pm | [Homework 1, Part 1: Heterogeneous-agent models](Homework_1_HA+HANK/) | Submit Part 1: the standard incomplete markets model, the tail of the wealth distribution, and MIT shocks. Try to do it before the weekend. |
 | Wednesday, December 9, 14:45 | In class Quiz 5 | Material from the lectures from the week 4 and 5, plus 4–5 general questions on Homework 1 (counted in the Homework 1 grade), including the main experiments of Part 2: TFP, government-spending, and interest-rate shocks. |
 | Thursday, December 10, 8:00 pm | [Homework 1, Part 2: HANK models](Homework_1_HA+HANK/) | Submit Part 2: transitions of a HANK model after TFP, government-spending, and monetary-policy shocks. |
 | **Week 6 — December 14** | | |
-| Monday, December 14 | [Research project — Task 6](Research_project/) | Use advisor discussions, further reading, and peer feedback to revise and expand the proposal to about 4–5 pages. |
+| Monday, December 14 | [Research project — Task 5](Research_project/) | Review a colleague’s P→R→A and methodology outline, then submit constructive feedback in a 1–2 page referee-style report. |
 | Wednesday, December 16 | In class Quiz 6 | Material from the lectures from the week 5 and 6. |
 | **Week 7 — December 21** | | |
-| Monday, December 21, 8:00 pm | [Homework 2: Heterogeneous firms](Homework_2_HetFirms/) | Submit the assignment on heterogeneous firms models. |
+| Monday, December 21 | [Research project — Task 6](Research_project/) | Use advisor discussions, further reading, and peer feedback to revise and expand the proposal to about 4–5 pages. |
+| Tuesday, December 22, 8:00 pm | [Homework 2: Heterogeneous firms](Homework_2_HetFirms/) | Submit the assignment on heterogeneous firms models. |
 | **After the course — January** | | |
 | Wednesday, January 6, 2027, 8:00 pm | [Referee report](Referee_report/) | Submit a 3–4 page referee report on a paper from the designated list, with a summary/analysis of its contribution and constructive comments. |
 | TBC, January  | Final Exam | Full content of the class and the homeworks. |
