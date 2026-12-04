@@ -1,0 +1,20 @@
+1. Kaplan and Violante (2014), A Model of the Consumption Response to Fiscal Stimulus Payments
+P:Standard incomplete-market models struggle to reconcile high marginal propensities to consume (MPCs) with substantial household wealth.\\
+R:Can a two-asset model with costly access to illiquid wealth explain large consumption responses to transitory income?\\
+A:Portfolio adjustment frictions generate wealthy hand-to-mouth households with substantial illiquid wealth but little liquid wealth, helping account for high MPCs.
+2. Bonaparte, Cooper and Zhu (2012), Consumption Smoothing and Portfolio Rebalancing: The Effects of Adjustment Costs
+P: Frictionless portfolio models struggle to explain infrequent household portfolio rebalancing.\\
+R:How do portfolio adjustment costs affect consumption smoothing and portfolio choices?\\
+A:Adjustment costs generate infrequent rebalancing and alter the joint dynamics of consumption and asset holdings.
+3. Berger, Bocola and Dovis, Imperfect Risk Sharing and the Business Cycle
+P: Different mechanisms of imperfect risk sharing complicate comparisons of heterogeneous-agent economies.\\
+R: Can their aggregate implications be characterized without specifying every underlying friction?\\
+A:A wedge-based representation summarizes relevant implications of imperfect risk sharing for aggregate dynamics.
+4. Alvarez, Le Bihan and Lippi (2016), The Real Effects of Monetary Shocks in Sticky Price Models: A Sufficient Statistic Approach
+P: Matching price adjustment frequency alone need not yield identical monetary non-neutrality across sticky-price models.\\
+R: Which microeconomic moments summarize the real effects of small monetary shocks?\\
+A: Within their model class, the ratio of price-change kurtosis to adjustment frequency characterizes the cumulative output response.
+5. Auclert, Rigato, Rognlie and Straub (2024), New Pricing Models, Same Old Phillips Curves?
+P:State-dependent pricing models have richer microfoundations but are harder to solve than time-dependent models.\\
+R:Can simpler pricing models approximate the aggregate inflation dynamics of menu-cost models?\\
+A:Appropriately calibrated time-dependent models can closely approximate the first-order inflation dynamics of a broad class of state-dependent models.
