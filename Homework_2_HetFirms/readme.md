@@ -1,8 +1,7 @@
-# Homework 2 -- Heteregenous firms
+# Homework 2 -- Firms, productivity, and misallocation
 
-This homework is based on a simplified version of Melitz (2003) and Atkeson-Burstein (2008). 
+This homework studies TFP estimation and wedge accounting in the spirit of Hsieh-Klenow (2009). 
 
-The goal is to be able to simulate heterogeneous firms model with a realistic distribution of size and markups. 
 
-This homework is *due* on *Monday, the 21st of December* (8:00 pm). 
+This homework is *due* on *Tuesday, the 22nd of December* (8:00 pm). 
 
