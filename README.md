@@ -157,15 +157,41 @@ Slides: [Lectures_notes/Theme 3](Lectures_notes/Theme%203%20-%20HANKs%20and%20mo
 
 ### Theme 4 - Weeks 5 and 6
 
-#### Firm heterogeneity and frictions: misallocation and market power
+#### Firm heterogeneity and frictions: firm dynamics, misallocation, and market power
 
-- Misallocation: \* [Hsieh and Klenow (2009)](https://academic.oup.com/qje/article/124/4/1403/1917179), alongside related work on firm dynamics and wedges.
-- Aggregate trends: rising markups, the declining labor share, concentration, and productivity dispersion. Required reading: \* [De Loecker, Eeckhout, and Unger (2020)](https://academic.oup.com/qje/article/135/2/561/5714769).
-- Market power and endogenous markups: \* [Atkeson and Burstein (2008)](https://www.aeaweb.org/articles?id=10.1257/aer.98.5.1998); and \* [Edmond, Midrigan, and Xu (2023)](https://www.journals.uchicago.edu/doi/10.1086/722986).
-- If time permits: production networks, Hulten's theorem, and misallocation in networks. \* [Baqaee and Farhi (2020)](https://academic.oup.com/qje/article/135/1/105/5573281).
-- If time permits: financial frictions, macrofinance, and empirical work on firm dynamics with financial frictions.
+Slides: [Lectures_notes/Theme 4](Lectures_notes/Theme%204%20-%20Firms%2C%20Misallocations%20%26%20Markups/)
 
-**Homework 2:** A model with a firm-size distribution, productivity and markup heterogeneity, and calibration to firm-level data (Compustat).
+**Lecture 6 - Firm heterogeneity: facts, entry–exit, and the Hopenhayn model**
+
+- Why model heterogeneous firms? What productivity is (physical vs. revenue productivity) and how dispersed it is within narrow industries; a case study of Castro, Clementi, and Lee (2015).
+- The firm size distribution: a very skewed distribution, Zipf's law, the role of firm age, stable employment shares by size class, and Gibrat's law and its failures. Entry, exit, and the fate of entry cohorts in US manufacturing (Dunne, Roberts, and Samuelson 1988).
+- Reallocation and the life cycle: large gross job flows, job creation and destruction by size and age, exit rates that fall with size, the "up or out" dynamics of young firms, and plant life cycles across countries.
+- Investment: the failure of the neoclassical investment model, lumpy plant-level investment and spikes (Doms and Dunne 1998), the dispersion of MRPK, responses to tax incentives (Zwick and Mahon 2017), and small vs. large firms over the cycle (Gertler and Gilchrist 1994; Crouzet and Mehrotra 2020).
+- The Hopenhayn (1992) model: incumbents' static profits and exit decision, free vs. mechanical entry, the stationary distribution and equilibrium, and its numerical solution; the life cycle of a cohort, comparative statics in entry and fixed costs, and a demand shock. What the model gets right and wrong.
+- Other models of selection: learning (Jovanovic 1982) and a Pareto tail of firm size (Luttmer 2007).
+- Appendix: Hopenhayn in continuous time: optimal stopping, the HJB variational inequality, value matching and smooth pasting.
+
+**Lecture 7 - Misallocation across firms: theory and measurement**
+
+- What accounts for productivity differences across countries? Aggregation with productivity dispersion: firms equalize marginal products, and why curvature (decreasing returns or monopolistic competition) is needed; the static Hopenhayn economy and Hopenhayn vs. Melitz.
+- Policy distortions: Restuccia and Rogerson (2008), uncorrelated vs. correlated distortions, and evidence of size-dependent distortions.
+- A specific friction: firing costs, the inaction region, and their quantitative effects (Hopenhayn and Rogerson 1993).
+- Measuring misallocation: direct vs. indirect approaches and their pitfalls.
+- \* [Hsieh and Klenow (2009)](https://academic.oup.com/qje/article/124/4/1403/1917179): output and capital wedges, TFPQ vs. TFPR, from firms to industry TFP, the gains from equalizing TFPR within industries in China and India, efficient vs. actual size distributions, and robustness and critiques (measurement error, adjustment costs).
+- An application: the Italian productivity puzzle and misallocation within groups of firms (Calligaris, Del Gatto, Hassan, Ottaviano, and Schivardi 2018).
+- Frontier: financial frictions and misallocation (Midrigan and Xu 2014), and misallocation in general equilibrium with production networks, \* [Baqaee and Farhi (2020)](https://academic.oup.com/qje/article/135/1/105/5573281).
+
+**Lecture 8 - Firms and macro trends: empirical facts and markups**
+
+- Concentration: a century of rising concentration (Kwon, Ma, and Zimmermann 2024); within industries, sales vs. employment (Autor, Dorn, Katz, Patterson, and Van Reenen 2020); around the world (Ma, Zhang, and Zimmermann; Covarrubias, Gutiérrez, and Philippon 2019); the right tail of the firm size distribution.
+- Labor and profit shares: the global decline of the labor share (Karabarbounis and Neiman 2014) and its timing across countries; the typical plant has a rising labor share and reallocation to low-labor-share firms drives the decline (Kehrig and Vincent; Autor et al. 2020); the rising profit share and pure profits (Barkai 2020); concentration and the labor share.
+- Markups: rising average markups, reallocation, and overhead costs, \* [De Loecker, Eeckhout, and Unger (2020)](https://academic.oup.com/qje/article/135/2/561/5714769); sales vs. cost weights. Estimation with the production approach and the output elasticity. The debate: "unpleasant markup arithmetic" (Bond, Hashemi, Kaplan, and Zoch 2021), sample choice (Benkard, Miller, and Yurukoglu 2025), and the authors' reply.
+- Productivity and investment: rising dispersion of productivity and of TFPR (Decker, Haltiwanger, Jarmin, and Miranda 2020), investment that is low relative to profits and Tobin's Q (Gutiérrez and Philippon), corporations as net savers (Chen, Karabarbounis, and Neiman 2017), and the slowdown of TFP growth.
+- Business dynamism: declining entry, a falling share of young firms, slower job reallocation, a lower dispersion of firm growth, less responsive firms and more persistent leaders, and more concentrated patenting (Akcigit and Ates).
+- Capital intensity: cheaper capital, rising dispersion of capital intensity, and capital-intensive firms that are larger and have lower labor shares.
+- How costly are markups? \* [Edmond, Midrigan, and Xu (2023)](https://www.journals.uchicago.edu/doi/10.1086/722986): endogenous markups with Kimball demand or oligopoly with nested CES, \* [Atkeson and Burstein (2008)](https://www.aeaweb.org/articles?id=10.1257/aer.98.5.1998); the aggregate markup as a uniform wedge, markup dispersion as misallocation, and inefficient entry; quantification and the welfare costs of markups.
+
+**Homework 2:** Firm productivity, firm dynamics, and misallocation with firm-level data on US listed firms (Compustat). Part 1: build the panel (sample selection, perpetual-inventory capital stock, deflators), estimate firm-level TFP with firm and time fixed effects, its persistence, and its correlation with hiring and investment; then revisit the facts seen in class: the firm size distribution and its power-law tail, Gibrat's law, job reallocation over time, and (optional) lumpy investment. Part 2: apply Hsieh and Klenow (2009) to manufacturing firms: TFPQ, TFPR, and output and capital wedges; whether productive firms are more distorted; the gains from reallocating inputs within industries and their evolution since 1987; which firms and industries drive them; and robustness to trimming, the demand elasticity, capital shares, and the measure of capital.
 
 Models and empirics of firm dynamics are covered more extensively in Bernardo Ribeiro's course.
 
@@ -202,7 +228,7 @@ Unless otherwise noted, deadlines are in Rome time. Research-project tasks are d
 | Wednesday, December 16 | In class Quiz 6 | Material from the lectures from the week 5 and 6. |
 | **Week 7 — December 21** | | |
 | Monday, December 21 | [Research project — Task 6](Research_project/) | Use advisor discussions, further reading, and peer feedback to revise and expand the proposal to about 4–5 pages. |
-| Tuesday, December 22, 8:00 pm | [Homework 2: Heterogeneous firms](Homework_2_HetFirms/) | Submit the assignment on heterogeneous firms models. |
+| Tuesday, December 22, 8:00 pm | [Homework 2: Heterogeneous firms](Homework_2_HetFirms/) | Submit the Compustat assignment: Part 1, firm-level TFP and facts on firm dynamics; Part 2, Hsieh–Klenow wedges and the gains from reallocation. |
 | **After the course — January** | | |
 | Wednesday, January 6, 2027, 8:00 pm | [Referee report](Referee_report/) | Submit a 3–4 page referee report on a paper from the designated list, with a summary/analysis of its contribution and constructive comments. |
 | TBC, January  | Final Exam | Full content of the class and the homeworks. |
