@@ -29,9 +29,9 @@ Exceptions:
 | 1 | November 9–11 (on zoom) | Lecture 1: Business cycles and Business Cycle Accounting. Lecture 2: The New Keynesian model |
 | 2 | November 16–18 | Lecture 2: The New Keynesian model (cont.) |
 | 3 | November 23–25 | Lecture 2 (end). Lecture 3: Heterogeneous-agent models. Lecture 4: The dynamics of income and wealth inequality |
-| 4 | November 30 – December 2 | Lecture 5: HANK models |
-| 5 | December 7–9 | Monday: HANK and Homework 1. Tuesday: heterogeneous firms and misallocation. Wednesday (14:45): Quiz 5 and firms (cont.) |
-| 6 | December 14–16 | Heterogeneous firms: misallocation, markups, and market power |
+| 4 | November 30 – December 2 | Lecture 5: HANK models and monetary and fiscal policy |
+| 5 | December 7–9 | Monday: Lecture 5 (end) and Homework 1. Tuesday: Lecture 6: Firm heterogeneity, facts and the Hopenhayn model. Wednesday (14:45): Quiz 5 and Lecture 6 (cont.) |
+| 6 | December 14–16 | Lecture 7: Misallocation across firms. Lecture 8: Firms and macro trends: concentration, factor shares, and markups. Wednesday: Quiz 6 |
 
 ## Course goals
 
@@ -41,7 +41,7 @@ By the end of the course, students should be able to:
 - solve these models numerically, calibrate/estimate them on real data, and use them in quantitative research
 - engage critically with frontier macroeconomic research.
 
-The course begins with business cycle facts and models: business cycle accounting and the New Keynesian model; introduces heterogeneous-agent models, their solution methods, and the dynamics of income and wealth inequality; combines the two in HANK (Heterogeneous-Agent New Keynesian) models to study monetary and fiscal policy; and ends with firm heterogeneity, misallocation, and market power.
+The course begins with business cycle facts and models: business cycle accounting and the New Keynesian model; introduces heterogeneous-agent models, their solution methods, and the dynamics of income and wealth inequality; combines the two in HANK (Heterogeneous-Agent New Keynesian) models to study monetary and fiscal policy; and ends with firm heterogeneity: firm dynamics, misallocation across firms, and the macro trends in concentration, factor shares, business dynamism, and markups.
 
 ## Readings and preparation
 
@@ -225,11 +225,11 @@ Unless otherwise noted, deadlines are in Rome time. Research-project tasks are d
 | Thursday, December 10, 8:00 pm | [Homework 1, Part 2: HANK models](Homework_1_HA+HANK/) | Submit Part 2: transitions of a HANK model after TFP, government-spending, and monetary-policy shocks. |
 | **Week 6 — December 14** | | |
 | Monday, December 14 | [Research project — Task 5](Research_project/) | Review a colleague’s P→R→A and methodology outline, then submit constructive feedback in a 1–2 page referee-style report. |
-| Wednesday, December 16 | In class Quiz 6 | Material from the lectures from the week 5 and 6. |
+| Wednesday, December 16 | In class Quiz 6 | Material from the lectures from the week 5 and 6: Lectures 6–8 (firm dynamics, misallocation, macro trends and markups). |
 | **Week 7 — December 21** | | |
 | Monday, December 21 | [Research project — Task 6](Research_project/) | Use advisor discussions, further reading, and peer feedback to revise and expand the proposal to about 4–5 pages. |
 | Tuesday, December 22, 8:00 pm | [Homework 2: Heterogeneous firms](Homework_2_HetFirms/) | Submit the Compustat assignment: Part 1, firm-level TFP and facts on firm dynamics; Part 2, Hsieh–Klenow wedges and the gains from reallocation. |
 | **After the course — January** | | |
 | Wednesday, January 6, 2027, 8:00 pm | [Referee report](Referee_report/) | Submit a 3–4 page referee report on a paper from the designated list, with a summary/analysis of its contribution and constructive comments. |
-| TBC, January  | Final Exam | Full content of the class and the homeworks. |
+| January 15, 2027 | Final Exam | Full content of the class (Lectures 1–8) and the homeworks. |
 | 1–2 weeks after the final exam (date TBA) | [Research project — final expansion](Research_project/) | Incorporate additional feedback and literature, expanding the proposal into a 5–10 page research-project document. |
